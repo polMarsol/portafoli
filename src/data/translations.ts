@@ -67,6 +67,16 @@ export const translations = {
       view_code: "View code",
       items: [
         {
+          title: "PatoInspector",
+          context: "ENGISOFT · Advanced Factories · 2026",
+          description:
+            "Real-time cold-start anomaly detection PoC for industrial quality control. A webcam segments each part on the line, then PatchCore with a pretrained WideResNet50 flags deviations from normal using only 10 healthy rubber-duck images and zero defect samples.",
+          tags: ["Python", "Anomaly Detection", "PatchCore", "WideResNet50", "Computer Vision", "Cold-start", "Real-time"],
+          featured: true,
+          demo: "https://www.linkedin.com/posts/davidregordosa_en-engisoft-hemos-estado-experimentando-para-ugcPost-7455920837188042752-Abbm?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEITysYBhes-7_qkLJT4CfDnBWrybnRCy6k",
+          repo: null,
+        },
+        {
           title: "Pleural Disease ML Diagnosis",
           context: "ENGISOFT · 2025",
           description:
@@ -239,6 +249,16 @@ export const translations = {
       view_code: "Ver código",
       items: [
         {
+          title: "PatoInspector",
+          context: "ENGISOFT · Advanced Factories · 2026",
+          description:
+            "PoC de detección de anomalías cold-start en tiempo real para control de calidad industrial. Una webcam segmenta cada pieza de la línea y PatchCore con WideResNet50 preentrenada señala desviaciones de lo normal con solo 10 imágenes de patitos correctos y cero muestras defectuosas.",
+          tags: ["Python", "Anomaly Detection", "PatchCore", "WideResNet50", "Computer Vision", "Cold-start", "Real-time"],
+          featured: true,
+          demo: "https://www.linkedin.com/posts/davidregordosa_en-engisoft-hemos-estado-experimentando-para-ugcPost-7455920837188042752-Abbm?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEITysYBhes-7_qkLJT4CfDnBWrybnRCy6k",
+          repo: null,
+        },
+        {
           title: "Diagnóstico ML de Enfermedades en Líquido Pleural",
           context: "ENGISOFT · 2025",
           description:
@@ -410,6 +430,16 @@ export const translations = {
       view_demo: "Demo en viu",
       view_code: "Veure codi",
       items: [
+        {
+          title: "PatoInspector",
+          context: "ENGISOFT · Advanced Factories · 2026",
+          description:
+            "PoC de detecció d'anomalies cold-start en temps real per al control de qualitat industrial. Una webcam segmenta cada peça de la línia i PatchCore amb WideResNet50 preentrenada assenyala desviacions de la normalitat amb només 10 imatges de patets correctes i cap mostra defectuosa.",
+          tags: ["Python", "Anomaly Detection", "PatchCore", "WideResNet50", "Computer Vision", "Cold-start", "Real-time"],
+          featured: true,
+          demo: "https://www.linkedin.com/posts/davidregordosa_en-engisoft-hemos-estado-experimentando-para-ugcPost-7455920837188042752-Abbm?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEITysYBhes-7_qkLJT4CfDnBWrybnRCy6k",
+          repo: null,
+        },
         {
           title: "Diagnòstic ML de Malalties en Líquid Pleural",
           context: "ENGISOFT · 2025",

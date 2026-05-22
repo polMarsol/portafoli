@@ -22,6 +22,11 @@ interface ProjectItem {
 
 const projectMedia = [
   {
+    src: "https://media.licdn.com/dms/image/v2/D4D22AQFENKXRPwvGSQ/feedshare-shrink_800/B4DZ34ggvVJkAg-/0/1777990765965?e=1781136000&v=beta&t=z8RQGS0_KjhcaLzJjNIDF-YdVj8q3H-5l5zLDCTvx8Y",
+    alt: "PatoInspector anomaly-detection proof of concept inspecting rubber ducks on a production line",
+    objectPosition: "center center",
+  },
+  {
     src: "https://images.pexels.com/photos/4225925/pexels-photo-4225925.jpeg?cs=srgb&dl=pexels-shvetsa-4225925.jpg&fm=jpg",
     alt: "Doctor examining a chest X-ray in a clinical setting",
     objectPosition: "center center",
