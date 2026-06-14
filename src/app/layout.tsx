@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const bebasNeue = Bebas_Neue({ variable: "--font-bebas", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Pol Marsol – Software Developer · AI & ML",
+  title: "Pol Marsol",
   description: "Portfolio of Pol Marsol Torras, Software Developer specialised in AI and Machine Learning.",
   authors: [{ name: "Pol Marsol Torras" }],
   icons: {

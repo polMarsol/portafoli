@@ -1,0 +1,6 @@
+name = "dify-chat-proxy"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# The Dify API key is NOT stored here. Set it as a secret:
+#   npx wrangler secret put DIFY_API_KEY

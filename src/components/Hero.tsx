@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "@/lib/gsap";
 import PMTLogo from "@/components/icons/PMTLogo";
+import RotatingGreeting from "@/components/RotatingGreeting";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons";
 import { MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -79,11 +80,17 @@ export default function Hero() {
       data-theme="light"
     >
       <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center gap-7 pb-6 pt-8 md:gap-8 md:pb-8 md:pt-10">
-        <div className="hero-fade" style={{ opacity: 0 }}>
-          <PMTLogo
-            color="var(--light-text)"
-            className="h-auto w-[124px] min-w-[124px] md:w-[168px]"
-          />
+        <div className="flex items-center justify-between gap-6">
+          <div className="hero-fade" style={{ opacity: 0 }}>
+            <PMTLogo
+              color="var(--light-text)"
+              className="h-auto w-[124px] min-w-[124px] md:w-[168px]"
+            />
+          </div>
+
+          <div className="hero-fade" style={{ opacity: 0 }}>
+            <RotatingGreeting />
+          </div>
         </div>
 
         <div className="flex flex-col gap-1 md:gap-0.5" aria-label={lines.join(" - ")}>

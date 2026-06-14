@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useChat } from "@/contexts/ChatContext";
+import LanguageToggle from "@/components/LanguageToggle";
 
 export default function Navbar() {
-  const { t } = useLanguage();
+  const { t, locale, setLocale } = useLanguage();
+  const { open: openChat } = useChat();
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isReady, setIsReady] = useState(false);
@@ -77,12 +80,12 @@ export default function Navbar() {
           <span className="block">{t("nav.wordmarkBottom")}</span>
         </button>
 
-        <div className="hidden flex-1 items-center justify-center gap-6 px-8 lg:flex xl:gap-12">
+        <div className="hidden flex-1 items-center justify-center gap-4 px-4 lg:flex xl:gap-7">
           {desktopLinks.map(({ id, label }) => (
             <button
               key={id}
               onClick={() => handleNav(id)}
-              className="group flex min-h-[44px] items-center gap-3 font-mono text-[0.92rem] uppercase tracking-[0.14em] transition-colors"
+              className="group flex min-h-[44px] items-center gap-2 font-mono text-[0.92rem] uppercase tracking-[0.14em] transition-colors"
               style={{ color: muted }}
             >
               <span className="transition-transform duration-500 ease-out group-hover:-translate-x-1">
@@ -104,9 +107,35 @@ export default function Navbar() {
               </span>
             </button>
           ))}
+
+          <button
+            onClick={openChat}
+            className="group flex min-h-[44px] items-center gap-2 font-mono text-[0.92rem] uppercase tracking-[0.14em] transition-colors"
+            style={{ color: muted }}
+          >
+            <span className="transition-transform duration-500 ease-out group-hover:-translate-x-1">
+              [
+            </span>
+            <span className="relative block overflow-hidden">
+              <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                {t("nav.chat")}
+              </span>
+              <span
+                className="absolute left-0 top-0 block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
+                style={{ color: fg }}
+              >
+                {t("nav.chat")}
+              </span>
+            </span>
+            <span className="transition-transform duration-500 ease-out group-hover:translate-x-1">
+              ]
+            </span>
+          </button>
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-6 lg:flex">
+          <LanguageToggle fg={fg} muted={muted} />
+
           <button
             onClick={() => handleNav("contact")}
             className="group flex min-h-[44px] items-center gap-3 font-sans text-[1rem] font-black uppercase tracking-[0.02em]"
@@ -157,6 +186,36 @@ export default function Navbar() {
               [ {label} ]
             </button>
           ))}
+
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              openChat();
+            }}
+            className="text-left font-mono text-base uppercase tracking-[0.14em]"
+            style={{ color: fg }}
+          >
+            [ {t("nav.chat")} ]
+          </button>
+
+          <div className="flex items-center gap-5 pt-1">
+            {(["en", "es"] as const).map((code) => {
+              const active = (locale === "es" ? "es" : "en") === code;
+              return (
+                <button
+                  key={code}
+                  onClick={() => {
+                    setLocale(code);
+                    setMenuOpen(false);
+                  }}
+                  className="font-mono text-base uppercase tracking-[0.14em] outline-none transition-opacity"
+                  style={{ color: active ? fg : muted, opacity: active ? 1 : 0.7 }}
+                >
+                  {code.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
     </motion.header>
