@@ -49,7 +49,7 @@ export const translations = {
         {
           role: "Software Developer – AI & ML",
           company: "ENGISOFT Cloud Services",
-          period: "Oct 2025 – Present",
+          period: "Oct 2025 – Jun 2026",
           type: "Full-time",
           description: [
             "Development of ML and AI models applied to medical diagnostics and industrial anomaly detection.",
@@ -246,7 +246,7 @@ export const translations = {
         {
           role: "Software Developer – IA & ML",
           company: "ENGISOFT Cloud Services",
-          period: "Oct. 2025 – Present",
+          period: "Oct. 2025 – Jun. 2026",
           type: "Jornada completa",
           description: [
             "Desarrollo de modelos de ML e IA aplicados al diagnóstico médico y detección de anomalías industriales.",
@@ -443,7 +443,7 @@ export const translations = {
         {
           role: "Software Developer – IA & ML",
           company: "ENGISOFT Cloud Services",
-          period: "Oct. 2025 – Present",
+          period: "Oct. 2025 – Juny 2026",
           type: "Jornada completa",
           description: [
             "Desenvolupament de models de ML i IA aplicats al diagnòstic mèdic i detecció d'anomalies industrials.",
