@@ -27,7 +27,7 @@ export const translations = {
       greeting: "Hi, I'm",
       title: "Software Developer · AI & Machine Learning",
       tagline:
-        "4th-year CS student building AI systems for real-world impact. Specialized in medical diagnostics, anomaly detection, and intelligent mobile apps.",
+        "Computer Engineering graduate building AI systems for real-world impact. Specialized in medical diagnostics, anomaly detection, and intelligent mobile apps.",
       cta_contact: "Contact me",
       cta_projects: "View projects",
       location: "Igualada, Barcelona",
@@ -36,9 +36,9 @@ export const translations = {
     },
     about: {
       title: "About me",
-      p1: "I'm a 4th-year Computer Engineering student at Universitat de Lleida, passionate about applying AI and Machine Learning to solve real problems.",
+      p1: "I'm a Computer Engineering graduate from Universitat de Lleida, passionate about applying AI and Machine Learning to solve real problems.",
       p2: "During my internship at ENGISOFT, I built ML models for clinical diagnostics and industrial anomaly detection, deployed within a web dashboard with Flask and REST APIs for real-time inference.",
-      p3: "I'm currently developing NECODYS — my bachelor's thesis — a clinical mobile app for early dyslexia detection in children aged 3–6, in collaboration with the IRB research group.",
+      p3: "For my bachelor's thesis I built NECODYS — a clinical mobile app for early dyslexia detection in children aged 3–6, in collaboration with the IRB research group — graded 10/10.",
       p4: "I'm looking for opportunities where AI makes a real difference.",
       photo_alt: "Pol Marsol",
       photo_placeholder: "",
@@ -74,6 +74,7 @@ export const translations = {
       private_repo: "Private (internship)",
       view_demo: "Live demo",
       view_code: "View code",
+      view_thesis: "Read the thesis (PDF)",
       items: [
         {
           title: "PatoInspector",
@@ -109,14 +110,14 @@ export const translations = {
         },
         {
           title: "NECODYS – Early Dyslexia Detection",
-          context: "TFG · IRB / UdL · In progress",
+          context: "TFG · IRB / UdL · 2026 · Grade: 10/10",
           description:
-            "Clinical mobile app for early detection of dyslexia risk in children aged 3–6 through oral discourse analysis. Flutter app + FastAPI backend + NLP morphosyntactic analysis + unsupervised ML. Research project in collaboration with the IRB.",
+            "Clinical mobile app for early detection of dyslexia risk in children aged 3–6 through oral discourse analysis. Flutter app + FastAPI backend + NLP morphosyntactic analysis + unsupervised ML. Research project in collaboration with the IRB. Bachelor's thesis graded 10/10.",
           tags: ["Flutter", "FastAPI", "Python", "NLP", "ML", "PostgreSQL", "Firebase"],
-          featured: false,
-          inProgress: true,
+          featured: true,
           demo: null,
           repo: "https://github.com/polMarsol",
+          thesis: "/tfg-necodys-pol-marsol.pdf",
         },
         {
           title: "NeuroSport",
@@ -144,9 +145,11 @@ export const translations = {
       title: "Education",
       degree: "Bachelor's Degree in Computer Engineering",
       university: "Universitat de Lleida",
-      period: "2022 – 2026 (in progress)",
+      period: "2022 – 2026",
+      gpa: "Final average: 8.47 / 10",
       notable_title: "Notable grades",
       subjects: [
+        { name: "Bachelor's Thesis (TFG) – NECODYS", grade: "10 – Excellent" },
         { name: "Artificial Intelligence", grade: "10 – Honours" },
         { name: "Internship", grade: "10 – Excellent" },
         { name: "Computer Architecture", grade: "9.8 – Honours" },
@@ -221,7 +224,7 @@ export const translations = {
       greeting: "Hola, soy",
       title: "Software Developer · Inteligencia Artificial & ML",
       tagline:
-        "Estudiante de 4.º año de Ingeniería Informática apasionado por aplicar la IA a retos reales. Especializado en diagnóstico médico, detección de anomalías y apps móviles inteligentes.",
+        "Graduado en Ingeniería Informática apasionado por aplicar la IA a retos reales. Especializado en diagnóstico médico, detección de anomalías y apps móviles inteligentes.",
       cta_contact: "Contáctame",
       cta_projects: "Ver proyectos",
       location: "Igualada, Barcelona",
@@ -230,9 +233,9 @@ export const translations = {
     },
     about: {
       title: "Sobre mí",
-      p1: "Soy estudiante de 4.º año de Ingeniería Informática en la Universitat de Lleida, apasionado por aplicar la IA y el Machine Learning a resolver problemas reales.",
+      p1: "Soy graduado en Ingeniería Informática por la Universitat de Lleida, apasionado por aplicar la IA y el Machine Learning a resolver problemas reales.",
       p2: "Durante mis prácticas en ENGISOFT desarrollé modelos de ML para diagnóstico clínico y detección de anomalías industriales, desplegados en un dashboard web con Flask y APIs REST para inferencia en tiempo real.",
-      p3: "Actualmente desarrollo NECODYS — mi TFG — una app móvil clínica para la detección temprana del riesgo de dislexia en niños de 3–6 años, en colaboración con el grupo de investigación IRB.",
+      p3: "Como TFG desarrollé NECODYS — una app móvil clínica para la detección temprana del riesgo de dislexia en niños de 3–6 años, en colaboración con el grupo de investigación IRB — calificado con un 10/10.",
       p4: "Busco oportunidades donde la IA marque la diferencia.",
       photo_alt: "Pol Marsol",
       photo_placeholder: "Foto próximamente",
@@ -268,6 +271,7 @@ export const translations = {
       private_repo: "Privado (prácticas)",
       view_demo: "Demo en vivo",
       view_code: "Ver código",
+      view_thesis: "Leer la memoria (PDF)",
       items: [
         {
           title: "PatoInspector",
@@ -303,14 +307,14 @@ export const translations = {
         },
         {
           title: "NECODYS – Detección Temprana de Dislexia",
-          context: "TFG · IRB / UdL · En desarrollo",
+          context: "TFG · IRB / UdL · 2026 · Nota: 10/10",
           description:
-            "App móvil clínica para la detección temprana del riesgo de dislexia en niños de 3–6 años mediante análisis del discurso oral. App Flutter + backend FastAPI + análisis morfosintáctico NLP + ML no supervisado. Proyecto de investigación en colaboración con el IRB.",
+            "App móvil clínica para la detección temprana del riesgo de dislexia en niños de 3–6 años mediante análisis del discurso oral. App Flutter + backend FastAPI + análisis morfosintáctico NLP + ML no supervisado. Proyecto de investigación en colaboración con el IRB. TFG calificado con un 10/10.",
           tags: ["Flutter", "FastAPI", "Python", "NLP", "ML", "PostgreSQL", "Firebase"],
-          featured: false,
-          inProgress: true,
+          featured: true,
           demo: null,
           repo: "https://github.com/polMarsol",
+          thesis: "/tfg-necodys-pol-marsol.pdf",
         },
         {
           title: "NeuroSport",
@@ -338,9 +342,11 @@ export const translations = {
       title: "Formación",
       degree: "Grado en Ingeniería Informática",
       university: "Universitat de Lleida",
-      period: "2022 – 2026 (en curso)",
+      period: "2022 – 2026",
+      gpa: "Nota media final: 8,47 / 10",
       notable_title: "Calificaciones destacadas",
       subjects: [
+        { name: "Trabajo de Fin de Grado (TFG) – NECODYS", grade: "10 – Excelente" },
         { name: "Inteligencia Artificial", grade: "10 – MH" },
         { name: "Prácticas en Empresa", grade: "10 – Excelente" },
         { name: "Arquitectura de Computadores", grade: "9,8 – MH" },
@@ -415,7 +421,7 @@ export const translations = {
       greeting: "Hola, soc",
       title: "Software Developer · Intel·ligència Artificial & ML",
       tagline:
-        "Estudiant de 4t any d'Enginyeria Informàtica apassionat per aplicar la IA a reptes reals. Especialitzat en diagnòstic mèdic, detecció d'anomalies i apps mòbils intel·ligents.",
+        "Graduat en Enginyeria Informàtica apassionat per aplicar la IA a reptes reals. Especialitzat en diagnòstic mèdic, detecció d'anomalies i apps mòbils intel·ligents.",
       cta_contact: "Contacta'm",
       cta_projects: "Veure projectes",
       location: "Igualada, Barcelona",
@@ -424,9 +430,9 @@ export const translations = {
     },
     about: {
       title: "Sobre mi",
-      p1: "Soc estudiant de 4t any d'Enginyeria Informàtica a la Universitat de Lleida, apassionat per aplicar la IA i el Machine Learning per resoldre problemes reals.",
+      p1: "Soc graduat en Enginyeria Informàtica per la Universitat de Lleida, apassionat per aplicar la IA i el Machine Learning per resoldre problemes reals.",
       p2: "Durant les meves pràctiques a ENGISOFT vaig desenvolupar models de ML per al diagnòstic clínic i la detecció d'anomalies industrials, desplegats en un dashboard web amb Flask i APIs REST per a inferència en temps real.",
-      p3: "Actualment desenvolupe NECODYS — el meu TFG — una app mòbil clínica per a la detecció precoç del risc de dislèxia en infants de 3–6 anys, en col·laboració amb el grup de recerca IRB.",
+      p3: "Com a TFG vaig desenvolupar NECODYS — una app mòbil clínica per a la detecció precoç del risc de dislèxia en infants de 3–6 anys, en col·laboració amb el grup de recerca IRB — qualificat amb un 10/10.",
       p4: "Busco oportunitats on la IA marqui la diferència.",
       photo_alt: "Pol Marsol",
       photo_placeholder: "Foto properament",
@@ -462,6 +468,7 @@ export const translations = {
       private_repo: "Privat (pràctiques)",
       view_demo: "Demo en viu",
       view_code: "Veure codi",
+      view_thesis: "Llegir la memòria (PDF)",
       items: [
         {
           title: "PatoInspector",
@@ -497,14 +504,14 @@ export const translations = {
         },
         {
           title: "NECODYS – Detecció Precoç de Dislèxia",
-          context: "TFG · IRB / UdL · En desenvolupament",
+          context: "TFG · IRB / UdL · 2026 · Nota: 10/10",
           description:
-            "App mòbil clínica per a la detecció precoç del risc de dislèxia en infants de 3–6 anys mitjançant l'anàlisi del discurs oral. App Flutter + backend FastAPI + anàlisi morfosintàctica NLP + ML no supervisat. Projecte de recerca en col·laboració amb l'IRB.",
+            "App mòbil clínica per a la detecció precoç del risc de dislèxia en infants de 3–6 anys mitjançant l'anàlisi del discurs oral. App Flutter + backend FastAPI + anàlisi morfosintàctica NLP + ML no supervisat. Projecte de recerca en col·laboració amb l'IRB. TFG qualificat amb un 10/10.",
           tags: ["Flutter", "FastAPI", "Python", "NLP", "ML", "PostgreSQL", "Firebase"],
-          featured: false,
-          inProgress: true,
+          featured: true,
           demo: null,
           repo: "https://github.com/polMarsol",
+          thesis: "/tfg-necodys-pol-marsol.pdf",
         },
         {
           title: "NeuroSport",
@@ -532,9 +539,11 @@ export const translations = {
       title: "Formació",
       degree: "Grau en Enginyeria Informàtica",
       university: "Universitat de Lleida",
-      period: "2022 – 2026 (en curs)",
+      period: "2022 – 2026",
+      gpa: "Nota mitjana final: 8,47 / 10",
       notable_title: "Qualificacions destacades",
       subjects: [
+        { name: "Treball de Fi de Grau (TFG) – NECODYS", grade: "10 – Excel·lent" },
         { name: "Intel·ligència Artificial", grade: "10 – MH" },
         { name: "Pràctiques en Empresa", grade: "10 – Excel·lent" },
         { name: "Arquitectura de Computadors", grade: "9,8 – MH" },

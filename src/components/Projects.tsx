@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import StickySection from "./StickySection";
-import { ExternalLink, Lock } from "lucide-react";
+import { ExternalLink, FileText, Lock } from "lucide-react";
 import { GithubIcon } from "@/components/icons/SocialIcons";
 import { useGroupedReveal } from "@/lib/reveal";
 import { gsap } from "@/lib/gsap";
@@ -18,6 +18,7 @@ interface ProjectItem {
   demo: string | null;
   repo: string | null;
   repoLabel?: string;
+  thesis?: string;
 }
 
 const projectMedia = [
@@ -213,6 +214,17 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             style={{ color: "var(--dark-text)" }}
           >
             <ExternalLink size={11} /> {t("projects.view_demo")}
+          </a>
+        )}
+        {project.thesis && (
+          <a
+            href={project.thesis}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs font-mono transition-opacity hover:opacity-60"
+            style={{ color: "var(--dark-text)" }}
+          >
+            <FileText size={11} /> {t("projects.view_thesis")}
           </a>
         )}
         {project.repo ? (

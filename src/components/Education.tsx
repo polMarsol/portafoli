@@ -49,11 +49,18 @@ export default function Education() {
               {t("education.degree")}
             </p>
             <p
-              className="mb-10 text-sm uppercase tracking-widest"
+              className="mb-4 text-sm uppercase tracking-widest"
               style={{ color: "var(--muted-on-light)" }}
               data-text-reveal
             >
               {t("education.university")}
+            </p>
+            <p
+              className="mb-10 inline-block border px-3 py-1.5 font-mono text-sm font-bold"
+              style={{ borderColor: "var(--border-light)", color: "var(--light-text)" }}
+              data-text-reveal
+            >
+              {t("education.gpa")}
             </p>
           </div>
 
