@@ -1,114 +1,123 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useChat } from "@/contexts/ChatContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { streamChat } from "@/lib/chat";
+import { askAssistant, MAX_MESSAGE_CHARS, type ChatMessage } from "@/lib/chat";
 
-const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
-type Message = { role: "user" | "assistant"; content: string };
+const EASE = [0.16, 1, 0.3, 1] as const;
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function ChatModal() {
   const { isOpen, close } = useChat();
-  const { t } = useLanguage();
+  const { d, locale } = useLanguage();
+  const c = d.chat;
 
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const [isStreaming, setIsStreaming] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  const conversationIdRef = useRef("");
   const abortRef = useRef<AbortController | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Close on Esc + lock body scroll while open
+  // Open: lock scroll, focus input, close on Esc, trap Tab; on close restore focus and abort.
   useEffect(() => {
     if (!isOpen) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 50);
+
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusables = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
-    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 300);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(focusTimer);
+      abortRef.current?.abort();
+      previouslyFocused?.focus?.();
     };
   }, [isOpen, close]);
 
-  // Auto-scroll to the latest message
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages]);
+  }, [messages, isLoading]);
 
-  const send = async () => {
-    const text = input.trim();
-    if (!text || isStreaming) return;
+  const send = async (raw: string) => {
+    const text = raw.trim();
+    if (!text || isLoading) return;
+    if (text.length > MAX_MESSAGE_CHARS) {
+      setNotice(c.too_long);
+      return;
+    }
 
+    const history = messages;
+    setNotice(null);
     setInput("");
-    setMessages((prev) => [...prev, { role: "user", content: text }, { role: "assistant", content: "" }]);
-    setIsStreaming(true);
+    setMessages([...history, { role: "user", content: text }]);
+    setIsLoading(true);
 
     const controller = new AbortController();
     abortRef.current = controller;
 
-    const appendToLast = (chunk: string) =>
-      setMessages((prev) => {
-        const next = [...prev];
-        next[next.length - 1] = {
-          role: "assistant",
-          content: next[next.length - 1].content + chunk,
-        };
-        return next;
-      });
-
-    const setLast = (content: string) =>
-      setMessages((prev) => {
-        const next = [...prev];
-        next[next.length - 1] = { role: "assistant", content };
-        return next;
-      });
-
     try {
-      for await (const ev of streamChat(text, conversationIdRef.current, controller.signal)) {
-        if (ev.type === "chunk") {
-          if (ev.conversationId) conversationIdRef.current = ev.conversationId;
-          appendToLast(ev.text);
-        } else if (ev.type === "end") {
-          if (ev.conversationId) conversationIdRef.current = ev.conversationId;
-        } else if (ev.type === "error") {
-          setLast(t("chat.error"));
-        }
+      const result = await askAssistant(text, history, locale, controller.signal);
+      if (result.ok) {
+        setMessages((prev) => [...prev, { role: "assistant", content: result.answer }]);
+      } else {
+        // Drop the unanswered question so it isn't sent as history next time.
+        setMessages(history);
+        setInput(text);
+        setNotice(
+          result.error === "rate_limited"
+            ? c.rate_limited
+            : result.error === "daily_limit"
+              ? c.daily_limit
+              : result.error === "too_long"
+                ? c.too_long
+                : c.error
+        );
       }
-      // Network or parsing issue left the bubble empty
-      setMessages((prev) => {
-        const last = prev[prev.length - 1];
-        if (last && last.role === "assistant" && last.content === "") {
-          const next = [...prev];
-          next[next.length - 1] = { role: "assistant", content: t("chat.error") };
-          return next;
-        }
-        return prev;
-      });
     } catch {
-      setLast(t("chat.error"));
+      // Aborted because the dialog closed: nothing to show.
     } finally {
-      setIsStreaming(false);
+      setIsLoading(false);
       abortRef.current = null;
     }
   };
 
-  const onInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      send();
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    send(input);
+  };
+
+  const onInputKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      send(input);
     }
   };
 
@@ -116,154 +125,160 @@ export default function ChatModal() {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-8"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-3 md:p-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          style={{
-            backgroundColor: "rgba(12,12,11,0.6)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-          }}
+          transition={{ duration: 0.3, ease: EASE }}
+          style={{ backgroundColor: "rgba(12,12,11,0.6)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)" }}
           onClick={close}
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("chat.label")}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="chat-title"
+            aria-describedby="chat-disclaimer"
             className="flex w-full flex-col overflow-hidden"
             style={{
-              maxWidth: "min(680px, 92vw)",
-              height: "min(760px, 86vh)",
+              maxWidth: "min(680px, 96vw)",
+              height: "min(760px, 88dvh)",
               backgroundColor: "var(--light)",
+              color: "var(--light-text)",
               border: "1px solid var(--border-light)",
               borderRadius: "4px",
             }}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            onClick={(e) => e.stopPropagation()}
+            transition={{ duration: 0.35, ease: EASE }}
+            onClick={(event) => event.stopPropagation()}
           >
-            {/* Header */}
-            <div
-              className="flex items-center justify-between px-5 py-4"
-              style={{ borderBottom: "1px solid var(--border-light)" }}
-            >
-              <span
-                className="font-mono text-xs uppercase tracking-[0.14em]"
-                style={{ color: "var(--muted-on-light)" }}
-              >
-                [ {t("chat.label")} ]
-              </span>
-
+            <div className="flex items-center justify-between px-5 py-2" style={{ borderBottom: "1px solid var(--border-light)" }}>
+              <h2 id="chat-title" className="font-mono text-xs uppercase tracking-[0.14em]" style={{ color: "var(--muted-on-light)" }}>
+                [ {c.label} ]
+              </h2>
               <button
+                type="button"
                 onClick={close}
-                aria-label={t("chat.close")}
-                className="group flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors"
-                style={{ color: "var(--muted-on-light)" }}
+                className="flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] transition-opacity hover:opacity-60"
+                style={{ color: "var(--light-text)" }}
               >
-                <span className="relative block overflow-hidden">
-                  <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                    {t("chat.close")}
-                  </span>
-                  <span
-                    className="absolute left-0 top-0 block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
-                    style={{ color: "var(--light-text)" }}
-                  >
-                    {t("chat.close")}
-                  </span>
-                </span>
-                <span className="transition-transform duration-500 ease-out group-hover:rotate-90">
-                  ✕
-                </span>
+                {c.close} <span aria-hidden="true">✕</span>
               </button>
             </div>
 
-            {/* Messages */}
-            <div ref={scrollRef} className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-6">
+            <div
+              ref={scrollRef}
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+              className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-6"
+            >
               {messages.length === 0 && (
-                <div className="flex flex-1 items-center justify-center px-6 text-center">
-                  <p
-                    className="max-w-[28ch] text-sm leading-relaxed"
-                    style={{ color: "var(--muted-on-light)" }}
-                  >
-                    {t("chat.greeting")}
+                <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
+                  <p className="max-w-[32ch] text-sm leading-relaxed" style={{ color: "var(--muted-on-light)" }}>
+                    {c.greeting}
                   </p>
+                  <ul className="flex flex-wrap justify-center gap-2">
+                    {c.suggestions.map((suggestion) => (
+                      <li key={suggestion}>
+                        <button
+                          type="button"
+                          onClick={() => send(suggestion)}
+                          className="min-h-[40px] rounded-full border px-4 text-xs transition-colors hover:bg-black/5"
+                          style={{ borderColor: "var(--border-light)", color: "var(--light-text)" }}
+                        >
+                          {suggestion}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
               {messages.map((msg, i) => {
                 const isUser = msg.role === "user";
-                const isLast = i === messages.length - 1;
-                const showTyping = !isUser && isLast && isStreaming && msg.content === "";
-
                 return (
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: EASE }}
+                    transition={{ duration: 0.3, ease: EASE }}
                     style={{
                       alignSelf: isUser ? "flex-end" : "flex-start",
-                      maxWidth: "80%",
+                      maxWidth: "85%",
                       padding: "0.62rem 1.05rem",
                       fontSize: "0.9rem",
                       lineHeight: 1.6,
                       borderRadius: "1.15rem",
+                      whiteSpace: "pre-wrap",
+                      overflowWrap: "anywhere",
                       ...(isUser
-                        ? {
-                            backgroundColor: "var(--dark)",
-                            color: "var(--dark-text)",
-                            borderBottomRightRadius: "0.4rem",
-                          }
+                        ? { backgroundColor: "var(--dark)", color: "var(--dark-text)", borderBottomRightRadius: "0.4rem" }
                         : {
                             backgroundColor: "rgba(12,12,11,0.045)",
                             color: "var(--light-text)",
-                            border: "1px solid rgba(12,12,11,0.07)",
+                            border: "1px solid rgba(12,12,11,0.08)",
                             borderBottomLeftRadius: "0.4rem",
                           }),
                     }}
                   >
-                    {showTyping ? (
-                      <TypingDots />
-                    ) : (
-                      <span style={{ whiteSpace: "pre-wrap" }}>{msg.content}</span>
-                    )}
+                    <span className="sr-only">{isUser ? "→ " : `${c.label}: `}</span>
+                    {msg.content}
                   </motion.div>
                 );
               })}
+
+              {isLoading && (
+                <div
+                  className="self-start rounded-[1.15rem] rounded-bl-[0.4rem] border px-4 py-3"
+                  style={{ borderColor: "rgba(12,12,11,0.08)", backgroundColor: "rgba(12,12,11,0.045)" }}
+                >
+                  <span className="sr-only">{c.thinking}</span>
+                  <TypingDots />
+                </div>
+              )}
             </div>
 
-            {/* Input */}
-            <div
-              className="flex items-center gap-3 px-5 py-4"
-              style={{ borderTop: "1px solid var(--border-light)" }}
-            >
-              <input
-                ref={inputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={onInputKeyDown}
-                placeholder={t("chat.placeholder")}
-                disabled={isStreaming}
-                className="flex-1 bg-transparent py-2 text-sm outline-none placeholder:opacity-40 disabled:opacity-50"
-                style={{ color: "var(--light-text)", caretColor: "var(--light-text)" }}
-              />
-              <button
-                onClick={send}
-                disabled={isStreaming || input.trim() === ""}
-                aria-label={t("chat.send")}
-                className="group flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] transition-opacity disabled:opacity-30"
-                style={{ color: "var(--light-text)" }}
-              >
-                {t("chat.send")}
-                <span className="transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
-                  ↗
-                </span>
-              </button>
-            </div>
+            <form onSubmit={onSubmit} className="px-5 pb-3 pt-3" style={{ borderTop: "1px solid var(--border-light)" }}>
+              {notice && (
+                <p role="alert" className="mb-2 text-xs font-mono" style={{ color: "var(--light-text)" }}>
+                  {notice}
+                </p>
+              )}
+              <div className="flex items-end gap-3">
+                <label htmlFor="chat-input" className="sr-only">
+                  {c.input_label}
+                </label>
+                <textarea
+                  id="chat-input"
+                  ref={inputRef}
+                  rows={1}
+                  value={input}
+                  maxLength={MAX_MESSAGE_CHARS}
+                  onChange={(event) => setInput(event.target.value)}
+                  onKeyDown={onInputKeyDown}
+                  placeholder={c.placeholder}
+                  className="max-h-32 min-h-[44px] flex-1 resize-none bg-transparent py-2.5 text-sm placeholder:text-[color:var(--muted-on-light)]"
+                  style={{ color: "var(--light-text)", caretColor: "var(--light-text)" }}
+                />
+                <button
+                  type="submit"
+                  disabled={isLoading || input.trim() === ""}
+                  className="group flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] transition-opacity disabled:opacity-40"
+                  style={{ color: "var(--light-text)" }}
+                >
+                  {c.send}
+                  <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:translate-x-1">
+                    ↗
+                  </span>
+                </button>
+              </div>
+              <p id="chat-disclaimer" className="mt-1 text-[11px]" style={{ color: "var(--muted-on-light)" }}>
+                {c.disclaimer}
+              </p>
+            </form>
           </motion.div>
         </motion.div>
       )}
@@ -273,7 +288,7 @@ export default function ChatModal() {
 
 function TypingDots() {
   return (
-    <span className="inline-flex items-center gap-1" style={{ color: "var(--muted-on-light)" }}>
+    <span aria-hidden="true" className="inline-flex items-center gap-1" style={{ color: "var(--muted-on-light)" }}>
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}

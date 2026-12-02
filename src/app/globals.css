@@ -5,11 +5,19 @@
   --dark: #0c0c0b;
   --light-text: #0c0c0b;
   --dark-text: #f5f5f3;
-  --muted-on-light: rgba(12, 12, 11, 0.38);
-  --muted-on-dark: rgba(245, 245, 243, 0.38);
-  --border-light: rgba(12, 12, 11, 0.1);
-  --border-dark: rgba(245, 245, 243, 0.1);
-  --section-gap: clamp(80px, 12vw, 160px);
+  /* Muted text meets WCAG AA (≥ 4.5:1) on both backgrounds. */
+  --muted-on-light: rgba(12, 12, 11, 0.66);
+  --muted-on-dark: rgba(245, 245, 243, 0.66);
+  --border-light: rgba(12, 12, 11, 0.14);
+  --border-dark: rgba(245, 245, 243, 0.16);
+  --nav-h: 4.75rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 5.5rem;
+  }
 }
 
 @theme inline {
@@ -19,7 +27,7 @@
 }
 
 html {
-  scroll-padding-top: 0;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -28,63 +36,201 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #999; border-radius: 9px; }
+#main:focus {
+  outline: none;
+}
 
-::selection { background: rgba(12, 12, 11, 0.15); }
+::selection {
+  background: rgba(12, 12, 11, 0.15);
+}
 
-/* Split-text chars — clipped by parent overflow:hidden */
-.split-char {
+[data-theme="dark"] ::selection {
+  background: rgba(245, 245, 243, 0.25);
+}
+
+/* ---------- Accessibility ---------- */
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--dark);
+  color: var(--dark-text);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Display type split into glyphs ---------- */
+
+/* Words never break internally; only between words. */
+.glyph-line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+}
+
+.glyph-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.glyph-mask {
   display: inline-block;
-  will-change: transform;
+  overflow: hidden;
+  /* Room for descenders / accents without clipping. */
+  padding-block: 0.04em;
+  margin-block: -0.04em;
 }
 
-.motion-clip {
-  will-change: clip-path, transform, opacity;
+/* Hero letters drop in from above. Pure CSS so the headline paints without JS. */
+.hero-char {
+  display: block;
+  animation: hero-char-in var(--dur, 1.2s) var(--ease-out-expo) var(--delay, 0s) both;
 }
 
-@keyframes photo-scan {
-  0% {
-    transform: translateY(-100%);
+@keyframes hero-char-in {
+  from {
+    transform: translateY(-112%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-fade {
+  animation: fade-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.9s) both;
+}
+
+@keyframes fade-up {
+  from {
     opacity: 0;
+    transform: translateY(22px);
   }
-
-  20% {
-    opacity: 0.9;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
+.nav-enter {
+  animation: nav-in 0.65s var(--ease-out-expo) 0.25s both;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
   100% {
-    transform: translateY(260%);
-    opacity: 0;
+    transform: scaleY(0.3);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }
 
-/* Section layout */
-.section-linear {
-  padding-top: var(--section-gap);
-  padding-bottom: var(--section-gap);
-  padding-left: 2rem;
-  padding-right: 2rem;
+/* ---------- Scroll reveals (see RevealObserver) ---------- */
+/* Content is only hidden when JS has run (html.js), so it is never lost. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  clip-path: inset(100% 0 0 0);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
 }
 
-@media (min-width: 768px) {
-  .section-linear {
-    padding-left: 4rem;
-    padding-right: 4rem;
-  }
+.js [data-reveal="title"] {
+  transform: translateY(-28px);
+  clip-path: inset(0 0 100% 0);
+  transition-duration: 1.05s;
 }
+
+.js [data-reveal="media"] {
+  transform: translateY(24px) scale(1.04);
+  clip-path: inset(0 0 100% 0);
+  transition-duration: 1.15s;
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Project cards ---------- */
+
+.project-card .project-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card .project-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-img,
+.project-card:focus-within .project-img {
+  transform: scale(1.04);
+}
+
+.project-card:hover .project-overlay,
+.project-card:focus-within .project-overlay {
+  opacity: 1;
+}
+
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
   }
 }

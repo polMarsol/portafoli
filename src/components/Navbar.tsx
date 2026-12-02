@@ -1,223 +1,210 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useChat } from "@/contexts/ChatContext";
-import LanguageToggle from "@/components/LanguageToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+
+const SECTION_IDS = ["about", "experience", "projects", "education", "skills"] as const;
+
+function RollingLabel({ label, fg }: { label: string; fg: string }) {
+  return (
+    <span className="relative block overflow-hidden">
+      <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full">
+        {label}
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-0 block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
+        style={{ color: fg }}
+      >
+        {label}
+      </span>
+    </span>
+  );
+}
 
 export default function Navbar() {
-  const { t, locale, setLocale } = useLanguage();
+  const { d } = useLanguage();
   const { open: openChat } = useChat();
   const [isDark, setIsDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isReady, setIsReady] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
+  // Switch navbar colours based on the section currently under it.
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsReady(true), 700);
-    return () => window.clearTimeout(timer);
+    const probeY = 36;
+    const sections = document.querySelectorAll<HTMLElement>("[data-theme]");
+    const visible = new Map<Element, string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.set(entry.target, entry.target.getAttribute("data-theme") ?? "light");
+          else visible.delete(entry.target);
+        });
+        setIsDark(Array.from(visible.values()).includes("dark"));
+      },
+      // A 1px band at `probeY` from the top of the viewport.
+      { rootMargin: `-${probeY}px 0px -${Math.max(window.innerHeight - probeY - 1, 0)}px 0px` }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
+  // Mobile menu: close on Escape or when clicking outside.
   useEffect(() => {
-    const check = () => {
-      const darkSections = document.querySelectorAll("[data-theme='dark']");
-      const isAnyDark = Array.from(darkSections).some((section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= 72 && rect.bottom >= 72;
-      });
-      setIsDark(isAnyDark);
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
+    const onPointer = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
 
-    window.addEventListener("scroll", check, { passive: true });
-    check();
-    return () => window.removeEventListener("scroll", check);
-  }, []);
-
-  const desktopLinks = [
-    { id: "about", label: t("nav.about") },
-    { id: "experience", label: t("nav.experience") },
-    { id: "projects", label: t("nav.projects") },
-    { id: "education", label: t("nav.education") },
-    { id: "skills", label: t("nav.skills") },
-  ] as const;
-
-  const mobileLinks = [...desktopLinks, { id: "contact", label: t("nav.contact") }] as const;
-
+  const links = SECTION_IDS.map((id) => ({ id, label: d.nav[id] }));
   const fg = isDark ? "var(--dark-text)" : "var(--light-text)";
-  const muted = isDark ? "rgba(245,245,243,0.76)" : "rgba(12,12,11,0.74)";
-  const navBg = isDark ? "rgba(12,12,11,0.09)" : "rgba(245,245,243,0.09)";
-
-  const handleNav = (id: string) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  const muted = isDark ? "rgba(245,245,243,0.78)" : "rgba(12,12,11,0.74)";
+  const navBg = isDark ? "rgba(12,12,11,0.82)" : "rgba(245,245,243,0.82)";
 
   return (
-    <motion.header
-      className="fixed left-0 right-0 top-0 z-50"
-      animate={{
-        opacity: isReady ? 1 : 0,
-        y: isReady ? 0 : -28,
-      }}
-      transition={{
-        duration: 0.65,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      }}
-      style={{
-        backgroundColor: navBg,
-        backdropFilter: "blur(24px)",
-        WebkitBackdropFilter: "blur(24px)",
-        pointerEvents: isReady ? "auto" : "none",
-      }}
+    <header
+      ref={headerRef}
+      className="nav-enter fixed left-0 right-0 top-0 z-50 transition-colors duration-300"
+      style={{ backgroundColor: navBg, backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}
     >
-      <nav className="mx-auto flex h-[5.8rem] max-w-[1600px] items-center justify-between px-6 md:h-[6.8rem] md:px-10">
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="text-left font-sans text-[1.35rem] font-black uppercase leading-[0.78] tracking-[-0.06em] transition-opacity hover:opacity-70 md:text-[1.8rem]"
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10" style={{ height: "var(--nav-h)" }}>
+        <a
+          href="#hero"
+          aria-label={d.a11y.home}
+          className="text-left font-sans text-[1.3rem] font-black uppercase leading-[0.78] tracking-[-0.06em] transition-opacity hover:opacity-70 md:text-[1.6rem]"
           style={{ color: fg }}
         >
-          <span className="block">{t("nav.wordmarkTop")}</span>
-          <span className="block">{t("nav.wordmarkBottom")}</span>
-        </button>
+          <span className="block">POL</span>
+          <span className="block">MARSOL</span>
+        </a>
 
-        <div className="hidden flex-1 items-center justify-center gap-4 px-4 lg:flex xl:gap-7">
-          {desktopLinks.map(({ id, label }) => (
-            <button
-              key={id}
-              onClick={() => handleNav(id)}
-              className="group flex min-h-[44px] items-center gap-2 font-mono text-[0.92rem] uppercase tracking-[0.14em] transition-colors"
-              style={{ color: muted }}
-            >
-              <span className="transition-transform duration-500 ease-out group-hover:-translate-x-1">
-                [
-              </span>
-              <span className="relative block overflow-hidden">
-                <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                  {label}
-                </span>
-                <span
-                  className="absolute left-0 top-0 block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
-                  style={{ color: fg }}
+        <nav aria-label="Main" className="hidden flex-1 justify-center px-4 xl:flex">
+          <ul className="flex items-center gap-5 2xl:gap-7">
+            {links.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="group flex min-h-[44px] items-center gap-2 font-mono text-[0.85rem] uppercase tracking-[0.14em] transition-colors"
+                  style={{ color: muted }}
                 >
-                  {label}
-                </span>
-              </span>
-              <span className="transition-transform duration-500 ease-out group-hover:translate-x-1">
-                ]
-              </span>
-            </button>
-          ))}
-
-          <button
-            onClick={openChat}
-            className="group flex min-h-[44px] items-center gap-2 font-mono text-[0.92rem] uppercase tracking-[0.14em] transition-colors"
-            style={{ color: muted }}
-          >
-            <span className="transition-transform duration-500 ease-out group-hover:-translate-x-1">
-              [
-            </span>
-            <span className="relative block overflow-hidden">
-              <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                {t("nav.chat")}
-              </span>
-              <span
-                className="absolute left-0 top-0 block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
-                style={{ color: fg }}
+                  <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:-translate-x-1">[</span>
+                  <RollingLabel label={label} fg={fg} />
+                  <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:translate-x-1">]</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={openChat}
+                aria-haspopup="dialog"
+                className="group flex min-h-[44px] items-center gap-2 font-mono text-[0.85rem] uppercase tracking-[0.14em] transition-colors"
+                style={{ color: muted }}
               >
-                {t("nav.chat")}
-              </span>
-            </span>
-            <span className="transition-transform duration-500 ease-out group-hover:translate-x-1">
-              ]
-            </span>
-          </button>
-        </div>
+                <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:-translate-x-1">[</span>
+                <RollingLabel label={d.nav.chat} fg={fg} />
+                <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:translate-x-1">]</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <LanguageToggle fg={fg} muted={muted} />
-
-          <button
-            onClick={() => handleNav("contact")}
+        <div className="hidden items-center gap-6 xl:flex">
+          <LanguageSwitcher fg={fg} muted={muted} />
+          <a
+            href="#contact"
             className="group flex min-h-[44px] items-center gap-3 font-sans text-[1rem] font-black uppercase tracking-[0.02em]"
             style={{ color: fg }}
           >
             <span className="relative">
-              {t("nav.contact")}
+              {d.nav.contact}
               <span
+                aria-hidden="true"
                 className="absolute bottom-[-0.22rem] left-0 h-px w-full origin-left scale-x-100 transition-transform duration-500 ease-out group-hover:scale-x-0"
                 style={{ backgroundColor: fg }}
               />
               <span
+                aria-hidden="true"
                 className="absolute bottom-[-0.22rem] left-0 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"
                 style={{ backgroundColor: fg }}
               />
             </span>
-            <span className="transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
+            <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
               ↗
             </span>
-          </button>
+          </a>
         </div>
 
         <button
-          className="text-sm font-mono uppercase tracking-[0.22em] lg:hidden"
+          ref={menuButtonRef}
+          type="button"
+          className="flex min-h-[44px] items-center text-sm font-mono uppercase tracking-[0.22em] xl:hidden"
           style={{ color: fg }}
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((v) => !v)}
         >
-          {menuOpen ? "Close" : "Menu"}
+          <span aria-hidden="true">{menuOpen ? "✕" : "Menu"}</span>
+          <span className="sr-only">{menuOpen ? d.a11y.menu_close : d.a11y.menu_open}</span>
         </button>
-      </nav>
+      </div>
 
-      {menuOpen && (
-        <div
-          className="flex flex-col gap-5 px-6 pb-6 md:px-10 lg:hidden"
-          style={{
-            backgroundColor: isDark ? "rgba(12,12,11,0.22)" : "rgba(245,245,243,0.22)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-          }}
-        >
-          {mobileLinks.map(({ id, label }) => (
-            <button
-              key={id}
-              onClick={() => handleNav(id)}
-              className="text-left font-mono text-base uppercase tracking-[0.14em]"
-              style={{ color: fg }}
-            >
-              [ {label} ]
-            </button>
-          ))}
-
-          <button
-            onClick={() => {
-              setMenuOpen(false);
-              openChat();
-            }}
-            className="text-left font-mono text-base uppercase tracking-[0.14em]"
-            style={{ color: fg }}
-          >
-            [ {t("nav.chat")} ]
-          </button>
-
-          <div className="flex items-center gap-5 pt-1">
-            {(["en", "es"] as const).map((code) => {
-              const active = (locale === "es" ? "es" : "en") === code;
-              return (
-                <button
-                  key={code}
-                  onClick={() => {
-                    setLocale(code);
-                    setMenuOpen(false);
-                  }}
-                  className="font-mono text-base uppercase tracking-[0.14em] outline-none transition-opacity"
-                  style={{ color: active ? fg : muted, opacity: active ? 1 : 0.7 }}
+      <div
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="px-6 pb-6 md:px-10 xl:hidden"
+        style={{ borderTop: `1px solid ${isDark ? "var(--border-dark)" : "var(--border-light)"}` }}
+      >
+        <nav aria-label="Main">
+          <ul className="flex flex-col gap-1 pt-3">
+            {[...links, { id: "contact", label: d.nav.contact }].map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-[44px] items-center font-mono text-base uppercase tracking-[0.14em]"
+                  style={{ color: fg }}
                 >
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-    </motion.header>
+                  [ {label} ]
+                </a>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openChat();
+                }}
+                className="flex min-h-[44px] items-center text-left font-mono text-base uppercase tracking-[0.14em]"
+                style={{ color: fg }}
+              >
+                [ {d.nav.chat} ]
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <LanguageSwitcher fg={fg} muted={muted} className="pt-3" />
+      </div>
+    </header>
   );
 }

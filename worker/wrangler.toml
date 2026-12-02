@@ -1,6 +1,21 @@
+# Keeps the old Worker name so the public URL used by the site doesn't change.
 name = "dify-chat-proxy"
 main = "src/index.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2025-06-01"
 
-# The Dify API key is NOT stored here. Set it as a secret:
-#   npx wrangler secret put DIFY_API_KEY
+[vars]
+# Any Gemini model available on the free tier. Older 2.x models are closed to new keys.
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# The Gemini API key is NOT stored here. Set it as a secret:
+#   npx wrangler secret put GEMINI_API_KEY
+
+# Exact usage counter (limits live in src/usage.js). SQLite-backed Durable Objects
+# are available on the Workers free plan.
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]

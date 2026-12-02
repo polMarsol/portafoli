@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+docs/*
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# Windows crash dumps
+*.stackdump
