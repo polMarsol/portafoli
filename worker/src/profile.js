@@ -6,49 +6,65 @@ export const PROFILE = `
 # Pol Marsol Torras — profile
 
 ## Summary
-- Software Developer specialised in Artificial Intelligence and Machine Learning.
-- Computer Engineering graduate (Universitat de Lleida, 2022–2026). Final average grade: 8.47 / 10.
-- Based in Igualada (Barcelona, Spain). Open to job opportunities where AI makes a real difference.
-- Languages: Catalan (native), Spanish (native), English (B2 – Cambridge B2 First).
+- MSc student in Artificial Intelligence (Master in Artificial Intelligence, MAI — UPC, UB and URV), 2026–2028.
+  Research interests: machine learning for health, human language and learning.
+- Background in applied machine learning for healthcare.
+- Computer Engineering graduate (Universitat de Lleida, 2022–2026): final GPA 8.47/10, ranked 1st in his
+  cohort, Extraordinary Degree Award (Premi Extraordinari).
+- Based in Igualada (Barcelona, Spain). Looking for research opportunities at the intersection of machine
+  learning, human language and learning.
+- Languages: Catalan (native), Spanish (native), English (upper-intermediate, B2 – Cambridge B2 First).
+
+## Awards & service
+- 1st TICAnoia Award (November 2026): best Bachelor's Thesis in Computer Engineering, first edition
+  (Universitat de Lleida, Igualada Campus), for NECODYS.
+- Extraordinary Degree Award (Premi Extraordinari), Universitat de Lleida — ranked 1st in cohort.
+- Student Representative at Universitat de Lleida.
 
 ## Experience
-1. ENGISOFT Cloud Services — Software Developer, AI & ML. Part-time, January 2026 – June 2026.
-   Hired after his internship. Kept developing ML/AI models for medical diagnostics and industrial
-   anomaly detection, including real-time computer-vision proofs of concept for industrial quality
-   control (PatoInspector, fabric anomaly detection).
-2. ENGISOFT Cloud Services — Software Developer Intern, AI & ML. Internship, October 2025 – January 2026.
-   ML models for the clinical diagnosis of pleural diseases with explainability (SHAP). Clinical web
-   dashboard with a Flask backend and REST APIs for interactive real-time inference.
-3. BonÀrea — Full Stack Developer. Internship, July 2024 – August 2024.
-   Full development (HTML frontend + Java backend) of a lottery management module for the corporate
+1. ENGISOFT Cloud Services — Software Developer, AI & ML. October 2025 – June 2026.
+   Joined as an intern and, after the internship, was hired as a developer (part-time) to keep working on the
+   team's AI projects. ML and AI models for medical diagnosis and industrial anomaly detection; clinical web
+   dashboard with a Flask backend and REST APIs for real-time interactive inference; real-time anomaly
+   detection proof of concept (PatchCore + WideResNet50) showcased at the Advanced Factories 2026 fair.
+2. BonÀrea — Full Stack Developer (internship). July 2024 – August 2024.
+   Full development (HTML frontend + Java backend) of the lottery management module for the corporate
    intranet used across all BonÀrea stores, including business logic and validations.
 
-## Projects
-- PatoInspector (ENGISOFT · Advanced Factories · 2026): real-time cold-start anomaly detection proof of
-  concept for industrial quality control. A webcam segments each part on the line; PatchCore with a
-  pretrained WideResNet50 flags deviations using only 10 images of healthy rubber ducks and zero defect
-  samples. Tech: Python, PatchCore, WideResNet50, computer vision. Code is private (company project).
-- Pleural Disease ML Diagnosis (ENGISOFT · 2025): multiclass classification (heart failure, cancer,
-  parapneumonic, tuberculosis) on clinical tabular data. XGBoost, LightGBM and CatBoost tuned with Optuna;
-  clinical explainability with SHAP; One-vs-Rest architecture. Code is private.
-- Tissue Anomaly Detection via Autoencoders (ENGISOFT · 2026): convolutional U-Net autoencoder for
-  unsupervised defect detection in industrial fabrics using reconstruction-error (MSE) heat maps. Patch
-  pipeline with GPU data augmentation and sliding-window inference. Tech: Python, Keras, OpenCV. Private.
-- NECODYS – Early Dyslexia Detection (bachelor's thesis, IRB / UdL, 2026, graded 10/10): clinical mobile
-  app for early detection of dyslexia risk in children aged 3–6 through oral discourse analysis. Flutter
-  app + FastAPI backend + NLP morphosyntactic analysis + unsupervised ML. Research project in
-  collaboration with the IRB research group. The thesis PDF can be read on the portfolio; the code is private.
-- NeuroSport (personal, 2025): injury-risk and overtraining prediction app for endurance athletes.
-  Android app (Kotlin + Jetpack Compose) with offline-first architecture, FastAPI backend, LSTM model
-  (RMSE 0.05) and an Ollama LLM for personalised recommendations. Code is private.
-- FLL Scoreboard (personal, 2024): gamified leaderboard for First LEGO League teams integrated with
-  GitHub. Points for completed issues and PRs, betting system with a virtual currency called "Bricks",
-  score-evolution charts and weekly statistics. Tech: Python, JavaScript, GitHub API, GitHub Actions.
-  Public code: https://github.com/polMarsol/first-lego-league-scoreboard
+## Research & projects
+- NECODYS — Early Dyslexia Risk Screening (bachelor's thesis, IRB / UdL, 2026, graded 10/10, winner of the
+  1st TICAnoia Award): prototype that screens early dyslexia risk from the spoken language of 4–5-year-old
+  children, in Catalan. Flutter app + FastAPI backend with Whisper transcription, 20+ NLP metrics, LLM-based
+  morphosyntactic profiling and an automatic 0–10 discourse score (Spearman rho = 0.90 against the reference
+  rating). Developed with the IRB research group. The thesis PDF can be read on the portfolio; the code is private.
+- PatoInspector — Cold-start Anomaly Detection (ENGISOFT, 2026): real-time industrial quality control; a webcam
+  segments each part and PatchCore with a pretrained WideResNet50 flags defects using only 10 healthy images
+  (rubber ducks) and zero defect samples. Showcased at Advanced Factories 2026. Code is private.
+- Drone Planning Lab — PDDL for Emergency Response (MSc in AI, 2026): PDDL planning for an emergency drone
+  fleet that inspects sites and delivers supplies with battery constraints. Interactive web lab to replay Fast
+  Downward plans, run planners in the browser, edit maps and validate plans with VAL.
+  Demo: https://polmarsol.github.io/drone-planning-lab/ · Code: https://github.com/polMarsol/drone-planning-lab
+- The Dilemma Court — Evolving Strategies with Genetic Algorithms (MSc in AI, 2026, team project): genetic
+  algorithm evolving strategies for the iterated prisoner's dilemma, with an interactive visual companion and
+  three experiments (invasion, noise, tournament). Demo: https://davifergo.github.io/CI_GA_Prison/
+- Disease Diagnosis from Pleural Fluid Analysis (ENGISOFT, 2025): multiclass classification (heart failure,
+  cancer, parapneumonic, tuberculosis) on clinical tabular data; XGBoost, LightGBM and CatBoost optimised with
+  Optuna; One-vs-Rest with 4 binary models; individual and global clinical explainability with SHAP. Private.
+- Tissue Anomaly Detection via Convolutional Autoencoders (ENGISOFT, 2026): unsupervised convolutional U-Net
+  with reconstruction-error (MSE) heat maps; GPU patch pipeline and sliding-window inference. Private.
+- NeuroSport (personal, 2025): injury-risk and overtraining prediction app for endurance athletes. Android app
+  (Kotlin + Jetpack Compose), offline-first, FastAPI backend, LSTM model (RMSE 0.05) and an Ollama LLM for
+  personalised recommendations. Code is private.
+- FLL Scoreboard (personal, 2024): gamified leaderboard for First LEGO League teams integrated with GitHub
+  (points for issues and PRs, virtual "Bricks" betting currency, charts and weekly stats).
+  Code: https://github.com/polMarsol/first-lego-league-scoreboard
 
 ## Education
-- Bachelor's Degree in Computer Engineering, Universitat de Lleida (2022–2026). Average 8.47/10.
-- Notable grades: Bachelor's thesis (NECODYS) 10; Artificial Intelligence 10 (Honours); Internship 10;
+- MSc in Artificial Intelligence (MAI) — UPC, UB and URV, 2026–2028 (in progress). Coursework: Machine
+  Learning, Computer Vision, Human Language Technologies, Multi-Agent Systems, Planning & Approximate Reasoning.
+- BSc in Computer Engineering — Universitat de Lleida, 2022–2026. Final GPA 8.47/10, ranked 1st in cohort,
+  Extraordinary Degree Award.
+- Notable BSc grades: Bachelor's thesis (NECODYS) 10; Artificial Intelligence 10 (Honours); Internship 10;
   Computer Architecture 9.8 (Honours); Languages, Automata & Grammars 9.7 (Honours); Networked Computing
   Platforms 9.5 (Honours); Enterprise Software Architectures 9.1 (Honours); Databases & Software
   Engineering II 9.1 (Honours); Software Engineering 9.0 (Honours).
@@ -57,7 +73,8 @@ export const PROFILE = `
 ## Skills
 - Programming languages: Python, Java, Kotlin, Dart, C, PHP, JavaScript, TypeScript, HTML/CSS, Bash.
 - AI / ML: Scikit-learn, Keras / TensorFlow, XGBoost, LightGBM, CatBoost, SHAP, Optuna, LSTM,
-  autoencoders / U-Net, NLP, OpenCV, anomaly detection, computer vision.
+  autoencoders / U-Net, NLP, LLMs, Whisper, OpenCV, anomaly detection, computer vision,
+  PDDL / automated planning, genetic algorithms.
 - Mobile: Android (Jetpack Compose), Flutter, TFLite.
 - Backend & APIs: FastAPI, Flask, Java Spring, REST APIs.
 - Web: React, Next.js, Tailwind CSS.

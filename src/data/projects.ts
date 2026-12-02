@@ -2,18 +2,20 @@
 // description, image alt) lives in translations.ts under projects.items[id].
 
 export type ProjectId =
+  | "necodys"
   | "patoinspector"
+  | "dronelab"
+  | "dilemma"
   | "pleural"
   | "tissue"
-  | "necodys"
   | "neurosport"
   | "fll";
 
 export interface Project {
   id: ProjectId;
   image: string;
-  /** "real" = actual photo of the project; "illustrative" = stock photo. */
-  imageKind: "real" | "illustrative";
+  /** "real" = photo of the project, "screenshot" = the app itself, "illustrative" = stock photo. */
+  imageKind: "real" | "screenshot" | "illustrative";
   tags: string[];
   featured?: boolean;
   demo?: string;
@@ -25,6 +27,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "necodys",
+    image: "/projects/necodys.webp",
+    imageKind: "illustrative",
+    tags: ["Flutter", "FastAPI", "Whisper", "NLP", "LLMs", "Python", "PostgreSQL"],
+    featured: true,
+    thesis: "/tfg-necodys-pol-marsol.pdf",
+    privateReason: "private",
+  },
+  {
     id: "patoinspector",
     image: "/projects/patoinspector.webp",
     imageKind: "real",
@@ -32,6 +43,22 @@ export const projects: Project[] = [
     featured: true,
     demo: "https://www.linkedin.com/posts/davidregordosa_en-engisoft-hemos-estado-experimentando-para-ugcPost-7455920837188042752-Abbm",
     privateReason: "internship",
+  },
+  {
+    id: "dronelab",
+    image: "/projects/drone-planning-lab.webp",
+    imageKind: "screenshot",
+    tags: ["PDDL", "Fast Downward", "VAL", "Automated Planning", "Web"],
+    demo: "https://polmarsol.github.io/drone-planning-lab/",
+    repo: "https://github.com/polMarsol/drone-planning-lab",
+  },
+  {
+    id: "dilemma",
+    image: "/projects/dilemma-court.webp",
+    imageKind: "screenshot",
+    tags: ["Genetic Algorithms", "Game Theory", "Evolutionary Computation", "Data Visualisation"],
+    demo: "https://davifergo.github.io/CI_GA_Prison/",
+    repo: "https://github.com/davifergo/CI_GA_Prison",
   },
   {
     id: "pleural",
@@ -46,15 +73,6 @@ export const projects: Project[] = [
     imageKind: "illustrative",
     tags: ["Python", "Keras", "U-Net", "Autoencoders", "OpenCV", "GPU"],
     privateReason: "internship",
-  },
-  {
-    id: "necodys",
-    image: "/projects/necodys.webp",
-    imageKind: "illustrative",
-    tags: ["Flutter", "FastAPI", "Python", "NLP", "ML", "PostgreSQL", "Firebase"],
-    featured: true,
-    thesis: "/tfg-necodys-pol-marsol.pdf",
-    privateReason: "private",
   },
   {
     id: "neurosport",
@@ -75,7 +93,7 @@ export const projects: Project[] = [
 
 export const skills = {
   languages: ["Python", "Java", "Kotlin", "Dart", "C", "PHP", "JavaScript", "TypeScript", "HTML/CSS", "Bash"],
-  aiml: ["Scikit-learn", "Keras / TensorFlow", "XGBoost", "LightGBM", "CatBoost", "SHAP", "Optuna", "LSTM", "Autoencoders / U-Net", "NLP", "OpenCV"],
+  aiml: ["Scikit-learn", "Keras / TensorFlow", "XGBoost", "LightGBM", "CatBoost", "SHAP", "Optuna", "LSTM", "Autoencoders / U-Net", "NLP", "LLMs", "Whisper", "OpenCV", "PDDL / Automated Planning", "Genetic Algorithms"],
   mobile: ["Android – Jetpack Compose", "Flutter", "TFLite"],
   backend: ["FastAPI", "Flask", "Java Spring", "REST APIs"],
   web: ["React", "Next.js", "Tailwind CSS"],

@@ -22,11 +22,13 @@ export function buildMetadata(locale: Locale): Metadata {
     keywords: [
       "Pol Marsol",
       "Pol Marsol Torras",
-      "Software Developer",
+      "AI Researcher",
+      "MSc Artificial Intelligence",
       "Machine Learning",
-      "Artificial Intelligence",
-      "Computer Vision",
-      "Anomaly Detection",
+      "Natural Language Processing",
+      "Machine Learning for Health",
+      "Dyslexia",
+      "NECODYS",
       "Portfolio",
     ],
     alternates: {
@@ -71,7 +73,7 @@ export function personJsonLd(locale: Locale) {
     alternateName: "Pol Marsol",
     url: SITE_URL + localePath(locale),
     image: `${SITE_URL}/pol.webp`,
-    jobTitle: "Software Developer — AI & Machine Learning",
+    jobTitle: "AI Researcher · MSc Student in Artificial Intelligence",
     description: d.meta.description,
     email: `mailto:${contactLinks.email}`,
     address: {
@@ -81,7 +83,23 @@ export function personJsonLd(locale: Locale) {
       addressCountry: "ES",
     },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universitat de Lleida" },
-    knowsAbout: ["Machine Learning", "Artificial Intelligence", "Computer Vision", "NLP", "Mobile development"],
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "Universitat Politècnica de Catalunya (UPC) — Master in Artificial Intelligence",
+    },
+    award: [
+      "1st TICAnoia Award — best Bachelor's Thesis in Computer Engineering (UdL, 2026)",
+      "Extraordinary Degree Award — Universitat de Lleida",
+    ],
+    knowsAbout: [
+      "Machine Learning",
+      "Artificial Intelligence",
+      "Natural Language Processing",
+      "Large Language Models",
+      "Computer Vision",
+      "Machine Learning for Health",
+      "Automated Planning",
+    ],
     knowsLanguage: ["ca", "es", "en"],
     sameAs: [contactLinks.github, contactLinks.linkedin],
   };

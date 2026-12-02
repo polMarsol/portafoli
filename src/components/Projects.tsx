@@ -42,7 +42,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             className="absolute bottom-3 right-3 bg-black/40 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em]"
             style={{ color: "rgba(245,245,243,0.9)" }}
           >
-            {project.imageKind === "real" ? d.projects.real_photo : d.projects.illustrative_photo}
+            {project.imageKind === "real"
+              ? d.projects.real_photo
+              : project.imageKind === "screenshot"
+                ? d.projects.screenshot
+                : d.projects.illustrative_photo}
           </span>
         </div>
         <div

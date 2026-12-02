@@ -23,7 +23,15 @@ export default function GlyphText({
   style?: CSSProperties;
   renderGlyph: (char: string, index: number, total: number) => ReactNode;
 }) {
-  const words = text.split(" ").filter(Boolean);
+  // Separators ("/", "·", "&", "–") stay glued to the previous word so a line never starts with one.
+  const words = text
+    .split(" ")
+    .filter(Boolean)
+    .reduce<string[]>((acc, token) => {
+      if (acc.length && /^[/·&|–-]$/.test(token)) acc[acc.length - 1] += `\u00a0${token}`;
+      else acc.push(token);
+      return acc;
+    }, []);
   const total = words.reduce((sum, w) => sum + w.length, 0);
   let index = -1;
 

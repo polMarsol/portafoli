@@ -49,10 +49,12 @@ export default function Hero() {
               text={line}
               className="font-display"
               style={{
-                fontSize: "clamp(2.6rem, 9.6vw, 10.2rem)",
+                // First line is the headline; the second reads as a large subtitle.
+                fontSize: lineIndex === 0 ? "clamp(2.6rem, 8vw, 9rem)" : "clamp(1.55rem, 4.3vw, 4.9rem)",
                 letterSpacing: "0.03em",
-                lineHeight: 0.85,
-                color: "var(--light-text)",
+                lineHeight: 0.88,
+                color: lineIndex === 0 ? "var(--light-text)" : "var(--muted-on-light)",
+                marginTop: lineIndex === 0 ? 0 : "0.3em",
               }}
               renderGlyph={(char, i, total) => {
                 const w = outerWeight(i, total);

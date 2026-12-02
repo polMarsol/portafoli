@@ -72,17 +72,17 @@ export interface Dictionary {
     view_code: string;
     view_thesis: string;
     real_photo: string;
+    screenshot: string;
     illustrative_photo: string;
     items: Record<ProjectId, ProjectCopy>;
   };
   education: {
     title: string;
-    degree: string;
-    university: string;
-    period: string;
-    gpa: string;
+    degrees: { degree: string; university: string; period: string; badge: string; highlights: string[] }[];
     notable_title: string;
     subjects: { name: string; grade: string }[];
+    awards_title: string;
+    awards: { name: string; detail: string; date: string }[];
     certifications: string;
     certs: { name: string; detail: string }[];
     languages_title: string;
@@ -106,18 +106,12 @@ export interface Dictionary {
   };
 }
 
-const LINKEDIN_PATO_ALT = {
-  en: "PatoInspector set-up: rubber ducks inside a light box, with the live anomaly-detection view on a monitor",
-  es: "Montaje de PatoInspector: patitos de goma en una caja de luz con la detección de anomalías en directo en un monitor",
-  ca: "Muntatge de PatoInspector: patets de goma dins d'una caixa de llum amb la detecció d'anomalies en directe en un monitor",
-};
-
 const en: Dictionary = {
   meta: {
-    title: "Pol Marsol — Software Developer · AI & Machine Learning",
+    title: "Pol Marsol — AI Researcher · MSc in Artificial Intelligence",
     description:
-      "Portfolio of Pol Marsol Torras, Computer Engineer specialised in AI and Machine Learning: medical diagnostics, industrial anomaly detection and intelligent mobile apps.",
-    og_alt: "Pol Marsol — Software Developer, AI & Machine Learning",
+      "Portfolio of Pol Marsol Torras, MSc student in Artificial Intelligence (UPC) working on machine learning for health, language and learning. Award-winning bachelor's thesis on early dyslexia screening with NLP and LLMs.",
+    og_alt: "Pol Marsol — AI Researcher, Machine Learning for Health & Language",
   },
   a11y: {
     skip: "Skip to content",
@@ -156,17 +150,17 @@ const en: Dictionary = {
     disclaimer: "AI-generated answers about Pol only. May contain mistakes.",
   },
   hero: {
-    headlineLines: ["SOFTWARE DEVELOPER", "AI & MACHINE LEARNING"],
+    headlineLines: ["AI RESEARCHER / MSc STUDENT", "MACHINE LEARNING · HEALTH & LANGUAGE"],
     location: "Igualada, Barcelona",
     cta_contact: "Contact me",
   },
   about: {
     title: "About me",
-    available: "Open to opportunities",
-    p1: "I'm a Computer Engineering graduate from Universitat de Lleida, passionate about applying AI and Machine Learning to solve real problems.",
-    p2: "I joined ENGISOFT as an intern in October 2025 and was then hired part-time until June 2026. There I built ML models for clinical diagnostics and industrial anomaly detection, served through a Flask web dashboard with REST APIs for real-time inference.",
-    p3: "For my bachelor's thesis I built NECODYS — a clinical mobile app for early dyslexia detection in children aged 3–6, in collaboration with the IRB research group — graded 10/10.",
-    p4: "I'm looking for opportunities where AI makes a real difference.",
+    available: "Open to research opportunities",
+    p1: "I'm an MSc student in Artificial Intelligence (MAI · UPC – UB – URV) with a background in applied machine learning for healthcare. I graduated in Computer Engineering at Universitat de Lleida ranked 1st in my cohort, with the Extraordinary Degree Award.",
+    p2: "My bachelor's thesis, NECODYS — developed with the IRB research group, graded 10/10 and winner of the 1st TICAnoia Award for best thesis — screens early dyslexia risk from children's spoken language using NLP and large language models.",
+    p3: "At ENGISOFT I started as an intern and was then hired as a developer, building clinical diagnosis and industrial anomaly detection models, including a real-time proof of concept showcased at Advanced Factories 2026.",
+    p4: "I'm looking to do research at the intersection of machine learning, human language and learning.",
     photo_alt: "Portrait of Pol Marsol",
   },
   experience: {
@@ -175,21 +169,13 @@ const en: Dictionary = {
       {
         role: "Software Developer – AI & ML",
         company: "ENGISOFT Cloud Services",
-        period: "Jan 2026 – Jun 2026",
-        type: "Part-time",
+        period: "Oct 2025 – Jun 2026",
+        type: "Internship → Hired",
         description: [
-          "Hired after the internship to keep developing ML and AI models for medical diagnostics and industrial anomaly detection.",
-          "Real-time computer-vision proofs of concept for industrial quality control (PatoInspector, fabric anomaly detection).",
-        ],
-      },
-      {
-        role: "Software Developer Intern – AI & ML",
-        company: "ENGISOFT Cloud Services",
-        period: "Oct 2025 – Jan 2026",
-        type: "Internship",
-        description: [
-          "ML models for clinical diagnosis of pleural diseases with explainability (SHAP).",
-          "Clinical web dashboard with Flask backend and REST APIs for interactive real-time inference.",
+          "Joined as an intern and, after the internship, was hired as a developer (part-time) to keep working on the team's AI projects.",
+          "ML and AI models applied to medical diagnosis and industrial anomaly detection.",
+          "Clinical web dashboard with Flask backend and REST APIs for real-time interactive inference.",
+          "Real-time anomaly detection PoC (PatchCore + WideResNet50) showcased at Advanced Factories 2026.",
         ],
       },
       {
@@ -212,20 +198,42 @@ const en: Dictionary = {
     view_code: "View code",
     view_thesis: "Read the thesis (PDF)",
     real_photo: "Real photo",
+    screenshot: "Screenshot",
     illustrative_photo: "Illustrative photo",
     items: {
+      necodys: {
+        title: "NECODYS – Early Dyslexia Risk Screening",
+        context: "BSc Thesis · IRB / UdL · 2026 · 10/10 · 1st TICAnoia Award",
+        description:
+          "Prototype for early dyslexia risk screening from the spoken language of 4–5-year-old children, in Catalan. Flutter app + FastAPI backend with Whisper transcription, 20+ NLP metrics, LLM morphosyntactic profiling and an automatic 0–10 discourse score (Spearman ρ = 0.90 against the reference rating). Developed with the IRB research group.",
+        image_alt: "Child using a tablet",
+      },
       patoinspector: {
         title: "PatoInspector",
-        context: "ENGISOFT · Advanced Factories · 2026",
+        context: "ENGISOFT · Showcased at Advanced Factories 2026",
         description:
-          "Real-time cold-start anomaly detection PoC for industrial quality control. A webcam segments each part on the line, then PatchCore with a pretrained WideResNet50 flags deviations from normal using only 10 healthy rubber-duck images and zero defect samples.",
-        image_alt: LINKEDIN_PATO_ALT.en,
+          "Real-time cold-start anomaly detection for industrial quality control. A webcam segments each part on the line, then PatchCore with a pretrained WideResNet50 flags defects using only 10 healthy rubber-duck images and zero defect samples.",
+        image_alt: "PatoInspector set-up: rubber ducks inside a light box, with the live anomaly-detection view on a monitor",
+      },
+      dronelab: {
+        title: "Drone Planning Lab",
+        context: "MSc in AI · 2026",
+        description:
+          "PDDL planning for an emergency drone fleet that inspects sites and delivers supplies under battery constraints. Interactive web lab to replay Fast Downward plans, run planners in the browser, edit maps and validate plans with VAL.",
+        image_alt: "Drone Planning Lab: isometric city map with drones, charging pad, depot and hospital",
+      },
+      dilemma: {
+        title: "The Dilemma Court",
+        context: "MSc in AI · 2026 · Team project",
+        description:
+          "Genetic algorithm that evolves strategies for the iterated prisoner's dilemma, with an interactive visual companion — a courtroom that replays matches round by round — and three experiments on invasion, noise and tournaments.",
+        image_alt: "The Dilemma Court: two strategies facing each other in an illustrated courtroom",
       },
       pleural: {
-        title: "Pleural Disease ML Diagnosis",
+        title: "Disease Diagnosis from Pleural Fluid",
         context: "ENGISOFT · 2025",
         description:
-          "Multiclass classification system (Heart Failure, Cancer, Parapneumonic, Tuberculosis) on clinical tabular data. XGBoost, LightGBM and CatBoost optimised with Optuna. Clinical explainability with SHAP and One-vs-Rest architecture.",
+          "Multiclass classification (Heart Failure, Cancer, Parapneumonic, Tuberculosis) on clinical tabular data. XGBoost, LightGBM and CatBoost optimised with Optuna; One-vs-Rest with 4 binary models; individual and global clinical explainability with SHAP.",
         image_alt: "Doctor examining a chest X-ray",
       },
       tissue: {
@@ -234,13 +242,6 @@ const en: Dictionary = {
         description:
           "Convolutional U-Net autoencoder for unsupervised defect detection in industrial fabrics using reconstruction error heat maps (MSE). Patch pipeline with data augmentation on GPU, sliding window inference.",
         image_alt: "Workers inspecting textiles in a factory",
-      },
-      necodys: {
-        title: "NECODYS – Early Dyslexia Detection",
-        context: "TFG · IRB / UdL · 2026 · Grade: 10/10",
-        description:
-          "Clinical mobile app for early detection of dyslexia risk in children aged 3–6 through oral discourse analysis. Flutter app + FastAPI backend + NLP morphosyntactic analysis + unsupervised ML. Research project in collaboration with the IRB. Bachelor's thesis graded 10/10.",
-        image_alt: "Child using a tablet",
       },
       neurosport: {
         title: "NeuroSport",
@@ -260,11 +261,25 @@ const en: Dictionary = {
   },
   education: {
     title: "Education",
-    degree: "Bachelor's Degree in Computer Engineering",
-    university: "Universitat de Lleida",
-    period: "2022 – 2026",
-    gpa: "Final average: 8.47 / 10",
-    notable_title: "Notable grades",
+    degrees: [
+      {
+        degree: "MSc in Artificial Intelligence (MAI)",
+        university: "UPC – UB – URV",
+        period: "2026 – 2028",
+        badge: "In progress",
+        highlights: [
+          "Coursework: Machine Learning, Computer Vision, Human Language Technologies, Multi-Agent Systems, Planning & Approximate Reasoning.",
+        ],
+      },
+      {
+        degree: "BSc in Computer Engineering",
+        university: "Universitat de Lleida",
+        period: "2022 – 2026",
+        badge: "Final GPA: 8.47 / 10",
+        highlights: ["Ranked 1st in cohort", "Extraordinary Degree Award (Premi Extraordinari)"],
+      },
+    ],
+    notable_title: "Notable grades (BSc)",
     subjects: [
       { name: "Bachelor's Thesis (TFG) – NECODYS", grade: "10 – Excellent" },
       { name: "Artificial Intelligence", grade: "10 – Honours" },
@@ -276,6 +291,12 @@ const en: Dictionary = {
       { name: "Databases & Software Engineering II", grade: "9.1 – Honours" },
       { name: "Software Engineering", grade: "9.0 – Honours" },
     ],
+    awards_title: "Awards & service",
+    awards: [
+      { name: "1st TICAnoia Award", detail: "Best Bachelor's Thesis in Computer Engineering, first edition — UdL, Igualada Campus", date: "Nov 2026" },
+      { name: "Extraordinary Degree Award", detail: "Universitat de Lleida — ranked 1st in cohort", date: "" },
+      { name: "Student Representative", detail: "Universitat de Lleida", date: "" },
+    ],
     certifications: "Certifications",
     certs: [
       { name: "Cambridge B2 First Certificate", detail: "English · B2" },
@@ -285,7 +306,7 @@ const en: Dictionary = {
     languages: [
       { lang: "Catalan", level: "Native" },
       { lang: "Spanish", level: "Native" },
-      { lang: "English", level: "B2" },
+      { lang: "English", level: "B2 · Upper-intermediate" },
     ],
   },
   skills: {
@@ -319,10 +340,10 @@ const en: Dictionary = {
 
 const es: Dictionary = {
   meta: {
-    title: "Pol Marsol — Software Developer · IA & Machine Learning",
+    title: "Pol Marsol — AI Researcher · Máster en Inteligencia Artificial",
     description:
-      "Portfolio de Pol Marsol Torras, Ingeniero Informático especializado en IA y Machine Learning: diagnóstico médico, detección de anomalías industriales y apps móviles inteligentes.",
-    og_alt: "Pol Marsol — Software Developer, IA & Machine Learning",
+      "Portfolio de Pol Marsol Torras, estudiante del Máster en Inteligencia Artificial (UPC) centrado en machine learning para salud, lenguaje y aprendizaje. TFG premiado sobre detección temprana de dislexia con NLP y LLMs.",
+    og_alt: "Pol Marsol — AI Researcher, Machine Learning para salud y lenguaje",
   },
   a11y: {
     skip: "Saltar al contenido",
@@ -361,17 +382,17 @@ const es: Dictionary = {
     disclaimer: "Respuestas generadas por IA, solo sobre Pol. Pueden contener errores.",
   },
   hero: {
-    headlineLines: ["SOFTWARE DEVELOPER", "AI & MACHINE LEARNING"],
+    headlineLines: ["AI RESEARCHER / MSc STUDENT", "MACHINE LEARNING · HEALTH & LANGUAGE"],
     location: "Igualada, Barcelona",
     cta_contact: "Contáctame",
   },
   about: {
     title: "Sobre mí",
-    available: "Abierto a oportunidades",
-    p1: "Soy graduado en Ingeniería Informática por la Universitat de Lleida, apasionado por aplicar la IA y el Machine Learning a resolver problemas reales.",
-    p2: "Entré en ENGISOFT como estudiante en prácticas en octubre de 2025 y después me contrataron a media jornada hasta junio de 2026. Allí desarrollé modelos de ML para diagnóstico clínico y detección de anomalías industriales, desplegados en un dashboard web con Flask y APIs REST para inferencia en tiempo real.",
-    p3: "Como TFG desarrollé NECODYS — una app móvil clínica para la detección temprana del riesgo de dislexia en niños de 3–6 años, en colaboración con el grupo de investigación IRB — calificado con un 10/10.",
-    p4: "Busco oportunidades donde la IA marque la diferencia.",
+    available: "Abierto a oportunidades de investigación",
+    p1: "Soy estudiante del Máster en Inteligencia Artificial (MAI · UPC – UB – URV), con experiencia en machine learning aplicado a la salud. Me gradué en Ingeniería Informática en la Universitat de Lleida como número 1 de mi promoción, con el Premio Extraordinario de Grado.",
+    p2: "Mi TFG, NECODYS — desarrollado con el grupo de investigación IRB, calificado con un 10/10 y ganador del 1r Premio TICAnoia al mejor TFG — detecta el riesgo temprano de dislexia a partir del lenguaje oral de los niños mediante NLP y grandes modelos de lenguaje.",
+    p3: "En ENGISOFT empecé como estudiante en prácticas y después me contrataron como desarrollador, creando modelos de diagnóstico clínico y de detección de anomalías industriales, incluida una prueba de concepto en tiempo real presentada en Advanced Factories 2026.",
+    p4: "Busco hacer investigación en la intersección entre el machine learning, el lenguaje humano y el aprendizaje.",
     photo_alt: "Retrato de Pol Marsol",
   },
   experience: {
@@ -380,21 +401,13 @@ const es: Dictionary = {
       {
         role: "Software Developer – IA & ML",
         company: "ENGISOFT Cloud Services",
-        period: "Ene. 2026 – Jun. 2026",
-        type: "Media jornada",
+        period: "Oct. 2025 – Jun. 2026",
+        type: "Prácticas → Contratado",
         description: [
-          "Contratado tras las prácticas para seguir desarrollando modelos de ML e IA para diagnóstico médico y detección de anomalías industriales.",
-          "Pruebas de concepto de visión por computador en tiempo real para control de calidad industrial (PatoInspector, detección de anomalías en tejidos).",
-        ],
-      },
-      {
-        role: "Software Developer en prácticas – IA & ML",
-        company: "ENGISOFT Cloud Services",
-        period: "Oct. 2025 – Ene. 2026",
-        type: "Prácticas",
-        description: [
-          "Modelos de ML para el diagnóstico clínico de enfermedades pleurales con explicabilidad (SHAP).",
+          "Entré como estudiante en prácticas y, al terminarlas, me contrataron como desarrollador (media jornada) para seguir en los proyectos de IA del equipo.",
+          "Modelos de ML e IA aplicados al diagnóstico médico y a la detección de anomalías industriales.",
           "Dashboard web clínico con backend Flask y APIs REST para inferencia interactiva en tiempo real.",
+          "PoC de detección de anomalías en tiempo real (PatchCore + WideResNet50) presentada en Advanced Factories 2026.",
         ],
       },
       {
@@ -417,20 +430,42 @@ const es: Dictionary = {
     view_code: "Ver código",
     view_thesis: "Leer la memoria (PDF)",
     real_photo: "Foto real",
+    screenshot: "Captura",
     illustrative_photo: "Foto ilustrativa",
     items: {
+      necodys: {
+        title: "NECODYS – Detección Temprana del Riesgo de Dislexia",
+        context: "TFG · IRB / UdL · 2026 · 10/10 · 1r Premio TICAnoia",
+        description:
+          "Prototipo para la detección temprana del riesgo de dislexia a partir del lenguaje oral de niños de 4 a 5 años, en catalán. App Flutter + backend FastAPI con transcripción con Whisper, más de 20 métricas de NLP, perfilado morfosintáctico con LLM y una puntuación automática del discurso de 0 a 10 (ρ de Spearman = 0,90 frente a la valoración de referencia). Desarrollado con el grupo de investigación IRB.",
+        image_alt: "Niño usando una tableta",
+      },
       patoinspector: {
         title: "PatoInspector",
-        context: "ENGISOFT · Advanced Factories · 2026",
+        context: "ENGISOFT · Presentado en Advanced Factories 2026",
         description:
-          "PoC de detección de anomalías cold-start en tiempo real para control de calidad industrial. Una webcam segmenta cada pieza de la línea y PatchCore con WideResNet50 preentrenada señala desviaciones de lo normal con solo 10 imágenes de patitos correctos y cero muestras defectuosas.",
-        image_alt: LINKEDIN_PATO_ALT.es,
+          "Detección de anomalías cold-start en tiempo real para control de calidad industrial. Una webcam segmenta cada pieza de la línea y PatchCore con WideResNet50 preentrenada detecta defectos con solo 10 imágenes de patitos correctos y cero muestras defectuosas.",
+        image_alt: "Montaje de PatoInspector: patitos de goma en una caja de luz con la detección de anomalías en directo en un monitor",
+      },
+      dronelab: {
+        title: "Drone Planning Lab",
+        context: "Máster en IA · 2026",
+        description:
+          "Planificación en PDDL para una flota de drones de emergencias que inspecciona zonas y reparte suministros con restricciones de batería. Laboratorio web interactivo para reproducir planes de Fast Downward, ejecutar planificadores en el navegador, editar mapas y validar planes con VAL.",
+        image_alt: "Drone Planning Lab: mapa isométrico de una ciudad con drones, punto de carga, almacén y hospital",
+      },
+      dilemma: {
+        title: "The Dilemma Court",
+        context: "Máster en IA · 2026 · Proyecto en equipo",
+        description:
+          "Algoritmo genético que hace evolucionar estrategias para el dilema del prisionero iterado, con una web interactiva — un tribunal que reproduce las partidas ronda a ronda — y tres experimentos sobre invasión, ruido y torneos.",
+        image_alt: "The Dilemma Court: dos estrategias enfrentadas en un tribunal ilustrado",
       },
       pleural: {
-        title: "Diagnóstico ML de Enfermedades en Líquido Pleural",
+        title: "Diagnóstico de Enfermedades a partir del Líquido Pleural",
         context: "ENGISOFT · 2025",
         description:
-          "Sistema de clasificación multiclase (Insuficiencia Cardíaca, Cáncer, Parapneumónico, Tuberculosis) sobre datos clínicos tabulares. XGBoost, LightGBM y CatBoost optimizados con Optuna. Explicabilidad clínica individual y global con SHAP y arquitectura One-vs-Rest.",
+          "Clasificación multiclase (Insuficiencia Cardíaca, Cáncer, Paraneumónico, Tuberculosis) sobre datos clínicos tabulares. XGBoost, LightGBM y CatBoost optimizados con Optuna; One-vs-Rest con 4 modelos binarios; explicabilidad clínica individual y global con SHAP.",
         image_alt: "Médico examinando una radiografía de tórax",
       },
       tissue: {
@@ -439,13 +474,6 @@ const es: Dictionary = {
         description:
           "Autoencoder convolucional U-Net para detección no supervisada de defectos en tejidos industriales mediante mapas de calor basados en error de reconstrucción (MSE). Pipeline por patches con data augmentation en GPU, inferencia por sliding window.",
         image_alt: "Operarios inspeccionando tejidos en una fábrica",
-      },
-      necodys: {
-        title: "NECODYS – Detección Temprana de Dislexia",
-        context: "TFG · IRB / UdL · 2026 · Nota: 10/10",
-        description:
-          "App móvil clínica para la detección temprana del riesgo de dislexia en niños de 3–6 años mediante análisis del discurso oral. App Flutter + backend FastAPI + análisis morfosintáctico NLP + ML no supervisado. Proyecto de investigación en colaboración con el IRB. TFG calificado con un 10/10.",
-        image_alt: "Niño usando una tableta",
       },
       neurosport: {
         title: "NeuroSport",
@@ -465,11 +493,25 @@ const es: Dictionary = {
   },
   education: {
     title: "Formación",
-    degree: "Grado en Ingeniería Informática",
-    university: "Universitat de Lleida",
-    period: "2022 – 2026",
-    gpa: "Nota media final: 8,47 / 10",
-    notable_title: "Calificaciones destacadas",
+    degrees: [
+      {
+        degree: "Máster en Inteligencia Artificial (MAI)",
+        university: "UPC – UB – URV",
+        period: "2026 – 2028",
+        badge: "En curso",
+        highlights: [
+          "Asignaturas: Machine Learning, Visión por Computador, Tecnologías del Lenguaje Humano, Sistemas Multiagente, Planificación y Razonamiento Aproximado.",
+        ],
+      },
+      {
+        degree: "Grado en Ingeniería Informática",
+        university: "Universitat de Lleida",
+        period: "2022 – 2026",
+        badge: "Nota media final: 8,47 / 10",
+        highlights: ["Número 1 de la promoción", "Premio Extraordinario de Grado"],
+      },
+    ],
+    notable_title: "Calificaciones destacadas (grado)",
     subjects: [
       { name: "Trabajo de Fin de Grado (TFG) – NECODYS", grade: "10 – Excelente" },
       { name: "Inteligencia Artificial", grade: "10 – MH" },
@@ -481,6 +523,12 @@ const es: Dictionary = {
       { name: "Bases de Datos e Ingeniería del Software II", grade: "9,1 – MH" },
       { name: "Ingeniería del Software", grade: "9,0 – MH" },
     ],
+    awards_title: "Premios y representación",
+    awards: [
+      { name: "1r Premio TICAnoia", detail: "Mejor Trabajo de Fin de Grado en Ingeniería Informática, primera edición — UdL, Campus de Igualada", date: "Nov. 2026" },
+      { name: "Premio Extraordinario de Grado", detail: "Universitat de Lleida — número 1 de la promoción", date: "" },
+      { name: "Representante de estudiantes", detail: "Universitat de Lleida", date: "" },
+    ],
     certifications: "Certificaciones",
     certs: [
       { name: "Cambridge B2 First Certificate", detail: "Inglés · B2" },
@@ -490,7 +538,7 @@ const es: Dictionary = {
     languages: [
       { lang: "Catalán", level: "Nativo" },
       { lang: "Castellano", level: "Nativo" },
-      { lang: "Inglés", level: "B2" },
+      { lang: "Inglés", level: "B2 · Intermedio alto" },
     ],
   },
   skills: {
@@ -524,10 +572,10 @@ const es: Dictionary = {
 
 const ca: Dictionary = {
   meta: {
-    title: "Pol Marsol — Software Developer · IA & Machine Learning",
+    title: "Pol Marsol — AI Researcher · Màster en Intel·ligència Artificial",
     description:
-      "Portfoli d'en Pol Marsol Torras, Enginyer Informàtic especialitzat en IA i Machine Learning: diagnòstic mèdic, detecció d'anomalies industrials i apps mòbils intel·ligents.",
-    og_alt: "Pol Marsol — Software Developer, IA & Machine Learning",
+      "Portfoli d'en Pol Marsol Torras, estudiant del Màster en Intel·ligència Artificial (UPC) centrat en machine learning per a la salut, el llenguatge i l'aprenentatge. TFG premiat sobre detecció precoç de dislèxia amb NLP i LLMs.",
+    og_alt: "Pol Marsol — AI Researcher, Machine Learning per a la salut i el llenguatge",
   },
   a11y: {
     skip: "Salta al contingut",
@@ -566,17 +614,17 @@ const ca: Dictionary = {
     disclaimer: "Respostes generades per IA, només sobre en Pol. Poden contenir errors.",
   },
   hero: {
-    headlineLines: ["SOFTWARE DEVELOPER", "AI & MACHINE LEARNING"],
+    headlineLines: ["AI RESEARCHER / MSc STUDENT", "MACHINE LEARNING · HEALTH & LANGUAGE"],
     location: "Igualada, Barcelona",
     cta_contact: "Contacta'm",
   },
   about: {
     title: "Sobre mi",
-    available: "Obert a oportunitats",
-    p1: "Soc graduat en Enginyeria Informàtica per la Universitat de Lleida, apassionat per aplicar la IA i el Machine Learning per resoldre problemes reals.",
-    p2: "Vaig entrar a ENGISOFT com a estudiant en pràctiques l'octubre de 2025 i després em van contractar a mitja jornada fins al juny de 2026. Allà vaig desenvolupar models de ML per al diagnòstic clínic i la detecció d'anomalies industrials, desplegats en un dashboard web amb Flask i APIs REST per a inferència en temps real.",
-    p3: "Com a TFG vaig desenvolupar NECODYS — una app mòbil clínica per a la detecció precoç del risc de dislèxia en infants de 3–6 anys, en col·laboració amb el grup de recerca IRB — qualificat amb un 10/10.",
-    p4: "Busco oportunitats on la IA marqui la diferència.",
+    available: "Obert a oportunitats de recerca",
+    p1: "Soc estudiant del Màster en Intel·ligència Artificial (MAI · UPC – UB – URV), amb experiència en machine learning aplicat a la salut. Em vaig graduar en Enginyeria Informàtica a la Universitat de Lleida com a número 1 de la promoció, amb el Premi Extraordinari de Grau.",
+    p2: "El meu TFG, NECODYS — desenvolupat amb el grup de recerca IRB, qualificat amb un 10/10 i guanyador del 1r Premi TICAnoia al millor TFG — detecta el risc precoç de dislèxia a partir del llenguatge oral dels infants mitjançant NLP i grans models de llenguatge.",
+    p3: "A ENGISOFT vaig començar com a estudiant en pràctiques i després em van contractar com a desenvolupador, creant models de diagnòstic clínic i de detecció d'anomalies industrials, inclosa una prova de concepte en temps real presentada a Advanced Factories 2026.",
+    p4: "Busco fer recerca a la intersecció entre el machine learning, el llenguatge humà i l'aprenentatge.",
     photo_alt: "Retrat d'en Pol Marsol",
   },
   experience: {
@@ -585,21 +633,13 @@ const ca: Dictionary = {
       {
         role: "Software Developer – IA & ML",
         company: "ENGISOFT Cloud Services",
-        period: "Gen. 2026 – Juny 2026",
-        type: "Mitja jornada",
+        period: "Oct. 2025 – Juny 2026",
+        type: "Pràctiques → Contractat",
         description: [
-          "Contractat després de les pràctiques per continuar desenvolupant models de ML i IA per al diagnòstic mèdic i la detecció d'anomalies industrials.",
-          "Proves de concepte de visió per computador en temps real per al control de qualitat industrial (PatoInspector, detecció d'anomalies en teixits).",
-        ],
-      },
-      {
-        role: "Software Developer en pràctiques – IA & ML",
-        company: "ENGISOFT Cloud Services",
-        period: "Oct. 2025 – Gen. 2026",
-        type: "Pràctiques",
-        description: [
-          "Models de ML per al diagnòstic clínic de malalties pleurals amb explicabilitat (SHAP).",
+          "Vaig entrar com a estudiant en pràctiques i, en acabar-les, em van contractar com a desenvolupador (mitja jornada) per continuar als projectes d'IA de l'equip.",
+          "Models de ML i IA aplicats al diagnòstic mèdic i a la detecció d'anomalies industrials.",
           "Dashboard web clínic amb backend Flask i APIs REST per a inferència interactiva en temps real.",
+          "PoC de detecció d'anomalies en temps real (PatchCore + WideResNet50) presentada a Advanced Factories 2026.",
         ],
       },
       {
@@ -622,20 +662,42 @@ const ca: Dictionary = {
     view_code: "Veure codi",
     view_thesis: "Llegir la memòria (PDF)",
     real_photo: "Foto real",
+    screenshot: "Captura",
     illustrative_photo: "Foto il·lustrativa",
     items: {
+      necodys: {
+        title: "NECODYS – Detecció Precoç del Risc de Dislèxia",
+        context: "TFG · IRB / UdL · 2026 · 10/10 · 1r Premi TICAnoia",
+        description:
+          "Prototip per a la detecció precoç del risc de dislèxia a partir del llenguatge oral d'infants de 4 a 5 anys, en català. App Flutter + backend FastAPI amb transcripció amb Whisper, més de 20 mètriques de NLP, perfilat morfosintàctic amb LLM i una puntuació automàtica del discurs de 0 a 10 (ρ de Spearman = 0,90 respecte a la valoració de referència). Desenvolupat amb el grup de recerca IRB.",
+        image_alt: "Infant fent servir una tauleta",
+      },
       patoinspector: {
         title: "PatoInspector",
-        context: "ENGISOFT · Advanced Factories · 2026",
+        context: "ENGISOFT · Presentat a Advanced Factories 2026",
         description:
-          "PoC de detecció d'anomalies cold-start en temps real per al control de qualitat industrial. Una webcam segmenta cada peça de la línia i PatchCore amb WideResNet50 preentrenada assenyala desviacions de la normalitat amb només 10 imatges de patets correctes i cap mostra defectuosa.",
-        image_alt: LINKEDIN_PATO_ALT.ca,
+          "Detecció d'anomalies cold-start en temps real per al control de qualitat industrial. Una webcam segmenta cada peça de la línia i PatchCore amb WideResNet50 preentrenada detecta defectes amb només 10 imatges de patets correctes i cap mostra defectuosa.",
+        image_alt: "Muntatge de PatoInspector: patets de goma dins d'una caixa de llum amb la detecció d'anomalies en directe en un monitor",
+      },
+      dronelab: {
+        title: "Drone Planning Lab",
+        context: "Màster en IA · 2026",
+        description:
+          "Planificació en PDDL per a una flota de drons d'emergències que inspecciona zones i reparteix subministraments amb restriccions de bateria. Laboratori web interactiu per reproduir plans de Fast Downward, executar planificadors al navegador, editar mapes i validar plans amb VAL.",
+        image_alt: "Drone Planning Lab: mapa isomètric d'una ciutat amb drons, punt de càrrega, magatzem i hospital",
+      },
+      dilemma: {
+        title: "The Dilemma Court",
+        context: "Màster en IA · 2026 · Projecte en equip",
+        description:
+          "Algorisme genètic que fa evolucionar estratègies per al dilema del presoner iterat, amb una web interactiva — un tribunal que reprodueix les partides ronda a ronda — i tres experiments sobre invasió, soroll i tornejos.",
+        image_alt: "The Dilemma Court: dues estratègies enfrontades en un tribunal il·lustrat",
       },
       pleural: {
-        title: "Diagnòstic ML de Malalties en Líquid Pleural",
+        title: "Diagnòstic de Malalties a partir del Líquid Pleural",
         context: "ENGISOFT · 2025",
         description:
-          "Sistema de classificació multiclasse (Insuficiència Cardíaca, Càncer, Parapneumònic, Tuberculosi) sobre dades clíniques tabulars. XGBoost, LightGBM i CatBoost optimitzats amb Optuna. Explicabilitat clínica individual i global amb SHAP i arquitectura One-vs-Rest.",
+          "Classificació multiclasse (Insuficiència Cardíaca, Càncer, Parapneumònic, Tuberculosi) sobre dades clíniques tabulars. XGBoost, LightGBM i CatBoost optimitzats amb Optuna; One-vs-Rest amb 4 models binaris; explicabilitat clínica individual i global amb SHAP.",
         image_alt: "Metge examinant una radiografia de tòrax",
       },
       tissue: {
@@ -644,13 +706,6 @@ const ca: Dictionary = {
         description:
           "Autoencoder convolucional U-Net per a detecció no supervisada de defectes en teixits industrials mitjançant mapes de calor basats en error de reconstrucció (MSE). Pipeline per patches amb data augmentation en GPU, inferència per sliding window.",
         image_alt: "Operaris inspeccionant teixits en una fàbrica",
-      },
-      necodys: {
-        title: "NECODYS – Detecció Precoç de Dislèxia",
-        context: "TFG · IRB / UdL · 2026 · Nota: 10/10",
-        description:
-          "App mòbil clínica per a la detecció precoç del risc de dislèxia en infants de 3–6 anys mitjançant l'anàlisi del discurs oral. App Flutter + backend FastAPI + anàlisi morfosintàctica NLP + ML no supervisat. Projecte de recerca en col·laboració amb l'IRB. TFG qualificat amb un 10/10.",
-        image_alt: "Infant fent servir una tauleta",
       },
       neurosport: {
         title: "NeuroSport",
@@ -670,11 +725,25 @@ const ca: Dictionary = {
   },
   education: {
     title: "Formació",
-    degree: "Grau en Enginyeria Informàtica",
-    university: "Universitat de Lleida",
-    period: "2022 – 2026",
-    gpa: "Nota mitjana final: 8,47 / 10",
-    notable_title: "Qualificacions destacades",
+    degrees: [
+      {
+        degree: "Màster en Intel·ligència Artificial (MAI)",
+        university: "UPC – UB – URV",
+        period: "2026 – 2028",
+        badge: "En curs",
+        highlights: [
+          "Assignatures: Machine Learning, Visió per Computador, Tecnologies del Llenguatge Humà, Sistemes Multiagent, Planificació i Raonament Aproximat.",
+        ],
+      },
+      {
+        degree: "Grau en Enginyeria Informàtica",
+        university: "Universitat de Lleida",
+        period: "2022 – 2026",
+        badge: "Nota mitjana final: 8,47 / 10",
+        highlights: ["Número 1 de la promoció", "Premi Extraordinari de Grau"],
+      },
+    ],
+    notable_title: "Qualificacions destacades (grau)",
     subjects: [
       { name: "Treball de Fi de Grau (TFG) – NECODYS", grade: "10 – Excel·lent" },
       { name: "Intel·ligència Artificial", grade: "10 – MH" },
@@ -686,6 +755,12 @@ const ca: Dictionary = {
       { name: "Bases de Dades i Enginyeria del Software II", grade: "9,1 – MH" },
       { name: "Enginyeria del Software", grade: "9,0 – MH" },
     ],
+    awards_title: "Premis i representació",
+    awards: [
+      { name: "1r Premi TICAnoia", detail: "Millor Treball de Fi de Grau en Enginyeria Informàtica, primera edició — UdL, Campus d'Igualada", date: "Nov. 2026" },
+      { name: "Premi Extraordinari de Grau", detail: "Universitat de Lleida — número 1 de la promoció", date: "" },
+      { name: "Representant d'estudiants", detail: "Universitat de Lleida", date: "" },
+    ],
     certifications: "Certificacions",
     certs: [
       { name: "Cambridge B2 First Certificate", detail: "Anglès · B2" },
@@ -695,7 +770,7 @@ const ca: Dictionary = {
     languages: [
       { lang: "Català", level: "Natiu" },
       { lang: "Castellà", level: "Natiu" },
-      { lang: "Anglès", level: "B2" },
+      { lang: "Anglès", level: "B2 · Intermedi alt" },
     ],
   },
   skills: {
